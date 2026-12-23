@@ -124,3 +124,5 @@
 @media(prefers-reduced-motion:reduce){
  .pg-card-live-preview,.pg-sema-card,.sh-sema-card-tile{animation:none!important;transition:none}
 }
+
+.pg-card-setup-note{width:min(1120px,calc(100% - 40px));margin:0 auto 14px;padding:10px 13px;border:1px solid #ffffff20;border-radius:8px;background:#211f31;color:#c9c4d5;font-size:10px;line-height:1.6}.pg-card-setup-note code{color:#d7f36b}

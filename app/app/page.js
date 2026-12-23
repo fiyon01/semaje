@@ -87,14 +87,54 @@ export default async function AppHomePage() {
     .select("following_id")
     .eq("follower_id", user.id)
     .limit(200);
-  const excludedIds = [user.id, ...(followRows || []).map(row => row.following_id)];
-  const { data: suggestedPeople, error: suggestionsError } = await supabase
-    .from("profiles")
-    .select("id,full_name,username,headline,bio,avatar_url,location")
-    .not("id", "in", "(" + excludedIds.join(",") + ")")
-    .not("username", "is", null)
-    .order("created_at", { ascending: false })
-    .limit(4);
+  const followingIds = (followRows || []).map(row => row.following_id);
+  const excludedIds = [user.id, ...followingIds];
+  let suggestedPeople = [];
+  let suggestionsError = Boolean(followError);
+
+  // Prefer second-degree connections: members followed by people this user already follows.
+  if (followingIds.length && !followError) {
+    const { data: mutualRows, error: mutualError } = await supabase
+      .from("semaje_follows")
+      .select("following_id")
+      .in("follower_id", followingIds)
+      .neq("following_id", user.id)
+      .limit(800);
+    if (!mutualError && mutualRows?.length) {
+      const counts = {};
+      mutualRows.forEach(row => {
+        if (!excludedIds.includes(row.following_id)) counts[row.following_id] = (counts[row.following_id] || 0) + 1;
+      });
+      const rankedIds = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0,8);
+      if (rankedIds.length) {
+        const { data: rankedProfiles, error: rankedError } = await supabase
+          .from("profiles")
+          .select("id,full_name,username,headline,bio,avatar_url,location")
+          .in("id", rankedIds);
+        if (!rankedError) {
+          const byId = Object.fromEntries((rankedProfiles || []).map(person => [person.id,person]));
+          suggestedPeople = rankedIds.filter(id => byId[id]).map(id => ({
+            ...byId[id],
+            suggestion_reason: counts[id] > 1 ? "Followed by " + counts[id] + " people you follow" : "Followed by someone you follow",
+            connection_count: counts[id]
+          }));
+        }
+      }
+    }
+  }
+
+  // New members keep discovery alive for people who are just starting their circle.
+  if (suggestedPeople.length < 4 && !followError) {
+    const omitIds = [...excludedIds, ...suggestedPeople.map(person => person.id)];
+    const { data: recentProfiles, error: recentError } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,headline,bio,avatar_url,location")
+      .not("id", "in", "(" + omitIds.join(",") + ")")
+      .order("created_at", { ascending: false })
+      .limit(4 - suggestedPeople.length);
+    if (recentError) suggestionsError = true;
+    else suggestedPeople = [...suggestedPeople, ...(recentProfiles || []).map(person => ({...person,suggestion_reason:"Recently joined SEMAJE"}))];
+  }
 
   const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   const firstName = fullName.trim().split(/\s+/)[0] || "there";

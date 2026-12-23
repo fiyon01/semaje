@@ -594,3 +594,34 @@
 .member-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member-sema-card{min-height:135px;padding:15px;border-radius:10px;background:#211d3a;color:white}.member-sema-card p{font:700 13px/1.6 Manrope;white-space:pre-wrap;overflow-wrap:anywhere}.member-sema-card small{font-size:8px;color:#ffffff9c}
 .member-sema-card.theme-sunset{background:linear-gradient(135deg,#713b50,#e38a67)}.member-sema-card.theme-paper{background:#f1e8d5;color:#393246}.member-sema-card.theme-ocean{background:linear-gradient(135deg,#194f65,#438e9d)}.member-sema-card.theme-citrus{background:linear-gradient(135deg,#536b2c,#b8ca54)}.member-sema-card.theme-aurora{background:linear-gradient(135deg,#284f66,#7256a8)}
 @media(max-width:620px){.member-topbar{height:60px;padding:0 17px}.member-wrap{width:calc(100% - 28px);margin-top:18px}.member-hero{padding:0 15px 18px}.member-cover{height:115px;margin:0 -15px;padding:15px}.member-identity{gap:10px;margin-top:-30px;flex-wrap:wrap}.member-avatar{width:72px;height:72px;border-radius:20px}.member-name{padding-bottom:5px;flex:1}.member-name h1{font-size:19px}.member-action{margin:8px 0 0;width:100%}.member-meta{gap:9px}.member-stats{gap:22px}.member-section-title h2{font-size:23px}.member-card-list{grid-template-columns:1fr}}
+
+.sf-people-quick{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #e4def3;border-radius:7px;background:#fff;color:#6d50d5;font-size:8px;font-weight:900;cursor:pointer}
+.sf-people-quick:hover{background:#f0edff}
+.sf-people-backdrop{position:fixed;z-index:1200;inset:0;display:grid;place-items:center;padding:18px;background:#171529a8;backdrop-filter:blur(7px);animation:sfModalFade .18s ease}
+.sf-people-modal{width:min(590px,100%);max-height:min(82vh,720px);overflow:auto;padding:22px;border:1px solid #ffffff8c;border-radius:16px;background:#fbfaf7;box-shadow:0 28px 90px #100e2470;animation:sfModalRise .22s ease}
+.sf-people-modal>header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:16px;border-bottom:1px solid #eae6df}
+.sf-people-modal>header>div>span{font-size:7px;letter-spacing:1.5px;font-weight:900;color:#9690a2}
+.sf-people-modal>header h3{margin:6px 0 5px;font:800 23px Manrope;letter-spacing:-.9px;color:#242139}
+.sf-people-modal>header h3 span{color:#7355e8}
+.sf-people-modal>header p{margin:0;color:#898596;font-size:9px;line-height:1.6}
+.sf-people-modal>header>button{width:33px;height:33px;display:grid;place-items:center;flex:none;border:1px solid #e9e5ed;border-radius:8px;background:#fff;color:#777487;cursor:pointer}
+.sf-modal-people{display:grid;gap:8px;padding:15px 0}
+.sf-modal-person{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid #ece8e2;border-radius:10px;background:#fff}
+.sf-modal-person .sf-person-main{flex:1}
+.sf-modal-person .sf-person-copy em{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sf-modal-person>button{display:flex;align-items:center;gap:5px;flex:none;padding:8px 10px;border:1px solid #7457e8;border-radius:7px;background:#7457e8;color:#fff;font-size:8px;font-weight:900;cursor:pointer}
+.sf-modal-person>button.is-following{background:#f0edff;border-color:#e3ddf7;color:#654acb}
+.sf-modal-person>button:disabled{opacity:.5;cursor:wait}
+.sf-people-modal>footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid #eae6df}
+.sf-people-modal>footer>span{max-width:260px;color:#9691a0;font-size:8px;line-height:1.5}
+.sf-people-modal>footer>a{display:inline-flex;align-items:center;gap:5px;color:#6d50d5;font-size:8px;font-weight:900;white-space:nowrap}
+.sf-post-person{display:flex;flex:none}
+.sf-author>a{font:800 9px Manrope;color:#28253a}
+.sf-author>a:hover{color:#7355e8}
+.connect-person-identity>a{min-width:0}
+.connect-person-identity>a:hover h3{color:#7355e8}
+.connect-person-avatar-link{display:flex;flex:none}
+@keyframes sfModalFade{from{opacity:0}to{opacity:1}}
+@keyframes sfModalRise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.sf-people-modal{padding:15px;border-radius:13px}.sf-people-modal>header h3{font-size:19px}.sf-modal-person{padding:9px;gap:7px}.sf-modal-person>button{padding:7px}.sf-people-modal>footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.sf-people-backdrop,.sf-people-modal{animation:none}}

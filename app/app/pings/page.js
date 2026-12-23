@@ -7,7 +7,10 @@ export const metadata = {
   description: "Short videos, quick ideas and real moments from the SEMAJE community.",
 };
 
-export default async function PingsPage() {
+export default async function PingsPage({ searchParams }) {
+  const params = await searchParams;
+  const selectedPingId = typeof params?.ping === "string" ? params.ping : null;
+  const startWithComposer = params?.create === "1";
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
@@ -41,5 +44,5 @@ export default async function PingsPage() {
     }));
   }
 
-  return <PingsExperience initialPings={initialPings} currentUserId={user.id} currentAuthor={profile || {}} feedUnavailable={Boolean(pingsError)} />;
+  return <PingsExperience initialPings={initialPings} currentUserId={user.id} currentAuthor={profile || {}} feedUnavailable={Boolean(pingsError)} selectedPingId={selectedPingId} startWithComposer={startWithComposer} />;
 }

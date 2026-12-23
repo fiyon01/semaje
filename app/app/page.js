@@ -82,6 +82,20 @@ export default async function AppHomePage() {
     initialSemaCards = cardRows.map(row => ({ ...row, author: cardPeopleById[row.author_id] || {} }));
   }
 
+  const { data: followRows, error: followError } = await supabase
+    .from("semaje_follows")
+    .select("following_id")
+    .eq("follower_id", user.id)
+    .limit(200);
+  const excludedIds = [user.id, ...(followRows || []).map(row => row.following_id)];
+  const { data: suggestedPeople, error: suggestionsError } = await supabase
+    .from("profiles")
+    .select("id,full_name,username,headline,bio,avatar_url,location")
+    .not("id", "in", "(" + excludedIds.join(",") + ")")
+    .not("username", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(4);
+
   const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
 

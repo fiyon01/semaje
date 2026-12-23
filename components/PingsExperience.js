@@ -296,7 +296,7 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
       <header className="pg-topbar">
         <Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</Link>
         <Link href="/app/pings" className="pg-wordmark">pings<span>.</span></Link>
-        <button type="button" className="pg-create" onClick={() => setShowComposer(true)}><Plus size={17}/> Create a Ping</button>
+        <button type="button" className="pg-create" onClick={() => { setComposerMode("video"); setShowComposer(true); }}><Plus size={17}/> Create a Ping</button>
       </header>
 
       <section className="pg-intro">
@@ -355,7 +355,7 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
           <span className="pg-kicker">THE FIRST FRAME IS YOURS</span>
           <h2>No Pings yet. Make the first one.</h2>
           <p>Share a quick lesson, a behind-the-scenes moment, a creative idea or something that made your day.</p>
-          <button type="button" className="pg-create pg-empty-button" onClick={() => setShowComposer(true)}><Video size={17}/> Create the first Ping</button>
+          <button type="button" className="pg-create pg-empty-button" onClick={() => { setComposerMode("video"); setShowComposer(true); }}><Video size={17}/> Create the first Ping</button>
         </section>
       )}
 

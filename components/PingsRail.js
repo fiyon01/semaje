@@ -45,7 +45,7 @@ function PingCard({ ping, index }) {
         muted
         playsInline
         loop
-        preload="metadata"
+        preload={index < 4 ? "metadata" : "none"}
         aria-hidden="true"
         onLoadedData={event => {
           const video = event.currentTarget;

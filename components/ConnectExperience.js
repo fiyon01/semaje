@@ -76,16 +76,16 @@ export default function ConnectExperience({ userId, initialPeople=[], initialFol
   }
 
   return <main className="connect-page connect-page-rebuilt">
-    <header className="connect-header connect-header-rebuilt">
-      <Link href="/app" className="connect-brand"><span className="connect-brand-mark">s<span>.</span></span> semaje</Link>
-      <nav className="connect-header-nav" aria-label="Main navigation">
-        <Link href="/app"><House size={15}/>Home</Link><Link href="/app/discover"><Compass size={15}/>Discover</Link><Link href="/app/connect" aria-current="page"><Users size={15}/>Connect</Link><Link href="/app/circle"><UserRound size={15}/>My Circle</Link><Link href="/app/pings"><Clapperboard size={15}/>Pings</Link>
+    <header className="sh-global-header"><div className="sh-global-header-inner">
+      <Link href="/app" className="sh-global-brand"><span className="sh-logo-mark">s<span>.</span></span><b>semaje</b></Link>
+      <nav className="sh-global-nav" aria-label="Main navigation">
+        <Link href="/app"><House size={16}/>Home</Link><Link href="/app/discover"><Compass size={16}/>Discover</Link><Link href="/app/connect" className="active" aria-current="page"><Users size={16}/>Connect</Link><Link href="/app/circle"><UserRound size={16}/>My Circle</Link><Link href="/app/pings"><Clapperboard size={16}/>Pings</Link>
       </nav>
-      <div className="connect-header-actions"><button type="button" onClick={()=>setPeopleModalOpen(true)}><Search size={15}/> Find people</button><Link href="/app/settings" aria-label="Settings"><Settings size={17}/></Link></div>
-    </header>
+      <div className="sh-global-actions"><button type="button" className="sh-story-trigger" onClick={()=>{setQuery("");setPeopleModalOpen(true)}}><Search size={15}/> Find people</button><Link href="/app/settings" className="sh-global-settings" aria-label="Settings"><Settings size={17}/></Link></div>
+    </div></header>
 
     <section className="connect-hero connect-hero-rebuilt">
-      <div className="connect-hero-copy"><span className="connect-kicker"><i/> PEOPLE MAKE THE JOURNEY</span><h1>Find people.<br/><em>Find possibility.</em></h1><p>Discover people with ideas, skills and experiences worth learning from. Follow the journeys that interest you.</p><button type="button" className="connect-primary-action" onClick={()=>setPeopleModalOpen(true)}>Discover people <ArrowUpRight size={16}/></button></div>
+      <div className="connect-hero-copy"><span className="connect-kicker"><i/> PEOPLE MAKE THE JOURNEY</span><h1>Find people.<br/><em>Find possibility.</em></h1><p>Discover people with ideas, skills and experiences worth learning from. Follow the journeys that interest you.</p><button type="button" className="connect-primary-action" onClick={()=>{setQuery("");setPeopleModalOpen(true)}}>Discover people <ArrowUpRight size={16}/></button></div>
       <div className="connect-hero-stat"><span>YOUR CIRCLE</span><strong>{followingIds.length.toLocaleString()}</strong><small>people you follow</small><button type="button" onClick={()=>window.location.href="/app/circle"}>View your circle <ArrowUpRight size={14}/></button></div>
     </section>
 

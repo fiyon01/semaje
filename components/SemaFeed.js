@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { MessageCircle, Heart, Bookmark, ImagePlus, X, Send, Sparkles, CircleHelp, Lightbulb, TrendingUp, LoaderCircle, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Sparkles, Bookmark, ImagePlus, X, Send, Sparkles, CircleHelp, Lightbulb, TrendingUp, LoaderCircle, ArrowUpRight } from "lucide-react";
 
 const FORMATS = [
   { id: "thought", label: "A thought", hint: "Something on your mind", icon: Sparkles, color: "violet" },
@@ -58,7 +58,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
   async function publish(event) {
     event.preventDefault();
     const clean = body.trim();
-    if (!clean && !media) return;
+    if (!clean) return;
     if (clean.length > 1800) { setNotice("Keep your sema under 1,800 characters."); return; }
     setPublishing(true); setNotice("");
     let uploadedPath = null;
@@ -146,7 +146,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
       </div>
       <textarea value={body} onChange={event=>setBody(event.target.value)} maxLength={1800} placeholder={kind==="question"?"What would you like the room to help you think through?":kind==="lesson"?"Share a useful idea, skill or lesson…":kind==="progress"?"What small step or win are you proud of?":"Put a thought into words…"} aria-label="Write your sema"/>
       {preview && <div className="sf-image-preview"><img src={preview} alt="Image preview"/><button type="button" onClick={()=>setMedia(null)} aria-label="Remove image"><X size={16}/></button></div>}
-      <div className="sf-composer-bottom"><label className="sf-add-image"><ImagePlus size={16}/> Add a photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>setMedia(event.target.files?.[0]||null)}/></label><span>{body.length}/1800</span><button type="submit" disabled={publishing||(!body.trim()&&!media)}>{publishing?<LoaderCircle className="sf-spin" size={15}/>:<Send size={15}/>} {publishing?"Sharing…":"Share your sema"}</button></div>
+      <div className="sf-composer-bottom"><label className="sf-add-image"><ImagePlus size={16}/> Add a photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>setMedia(event.target.files?.[0]||null)}/></label><span>{body.length}/1800</span><button type="submit" disabled={publishing||!body.trim()}>{publishing?<LoaderCircle className="sf-spin" size={15}/>:<Send size={15}/>} {publishing?"Sharing…":"Share your sema"}</button></div>
       {notice && <p className="sf-notice" role="status">{notice}</p>}
     </form>
 
@@ -162,7 +162,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
         <p className="sf-post-body">{post.body}</p>
         {post.media_url&&<img className="sf-post-image" src={post.media_url} alt={post.media_alt||"Photo shared on SEMAJE"}/>}
         <div className="sf-post-actions">
-          <button type="button" className={post.resonated?"is-on":""} onClick={()=>toggleResonance(post)}><Heart size={16} fill={post.resonated?"currentColor":"none"}/><span>Resonate</span><b>{post.resonance_count||0}</b></button>
+          <button type="button" className={post.resonated?"is-on":""} onClick={()=>toggleResonance(post)}><Sparkles size={16}/><span>Resonate</span><b>{post.resonance_count||0}</b></button>
           <button type="button" className={openReplies[post.id]?"is-on":""} onClick={()=>loadReplies(post.id)}><MessageCircle size={16}/><span>Add your voice</span><b>{post.reply_count||0}</b></button>
           <button type="button" className={"sf-keep "+(post.kept?"is-on":"")} onClick={()=>toggleKeep(post)} aria-label={post.kept?"Remove from Keeps":"Keep this sema"}><Bookmark size={16} fill={post.kept?"currentColor":"none"}/><span>{post.kept?"Kept":"Keep"}</span></button>
         </div>

@@ -41,3 +41,8 @@ drop policy if exists "Users can update their own avatar" on storage.objects;
 create policy "Users can update their own avatar" on storage.objects for update to authenticated using (bucket_id='profile-avatars' and (storage.foldername(name))[1]=auth.uid()::text) with check (bucket_id='profile-avatars' and (storage.foldername(name))[1]=auth.uid()::text);
 drop policy if exists "Users can delete their own avatar" on storage.objects;
 create policy "Users can delete their own avatar" on storage.objects for delete to authenticated using (bucket_id='profile-avatars' and (storage.foldername(name))[1]=auth.uid()::text);
+
+
+-- Explicit Story Yako completion state. Existing growth profiles completed the earlier flow.
+alter table public.profile_private add column if not exists onboarding_completed boolean not null default false;
+update public.profile_private set onboarding_completed=true where onboarding_completed=false;

@@ -37,6 +37,8 @@ async function trimVideoFile(file, start, end, onProgress) {
   video.preload = "auto";
   video.playsInline = true;
   video.src = sourceUrl;
+  let stream = null;
+  let recorder = null;
   try {
     await new Promise((resolve, reject) => {
       video.onloadedmetadata = resolve;
@@ -51,10 +53,10 @@ async function trimVideoFile(file, start, end, onProgress) {
       video.onerror = () => reject(new Error("Could not seek to the selected start point."));
       video.currentTime = start;
     });
-    const stream = capture.call(video);
+    stream = capture.call(video);
     const mimeType = ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(type => MediaRecorder.isTypeSupported(type));
     if (!mimeType) throw new Error("This browser cannot export the trimmed clip. Try Chrome or Firefox.");
-    const recorder = new MediaRecorder(stream, { mimeType });
+    recorder = new MediaRecorder(stream, { mimeType });
     const chunks = [];
     const finished = new Promise((resolve, reject) => {
       recorder.ondataavailable = event => { if (event.data?.size) chunks.push(event.data); };
@@ -78,6 +80,8 @@ async function trimVideoFile(file, start, end, onProgress) {
     return new File([blob], file.name.replace(/\.[^.]+$/, "") + "-trimmed.webm", { type: "video/webm", lastModified: Date.now() });
   } finally {
     video.pause();
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    stream?.getTracks().forEach(track => track.stop());
     video.src = "";
     URL.revokeObjectURL(sourceUrl);
   }
@@ -197,8 +201,9 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
   }
 
   function updateTrimStart(value) {
-    const next = Number(value);
-    setTrimStart(Math.min(next, Math.max(0, trimEnd - 1)));
+    const next = Math.min(Number(value), Math.max(0, videoDuration - 1));
+    setTrimStart(next);
+    if (trimEnd <= next) setTrimEnd(Math.min(videoDuration, next + 60));
   }
   function updateTrimEnd(value) {
     const next = Number(value);

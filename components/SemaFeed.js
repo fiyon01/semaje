@@ -141,7 +141,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
   if (feedUnavailable) return <section className="sh-feed-area"><div className="sf-setup"><Sparkles/><h3>Your Sema space is almost ready.</h3><p>The feed database setup has not been completed yet. Run the Sema Feed SQL migration in your Supabase project to switch publishing on.</p></div></section>;
 
   return <section className="sh-feed-area sf-area">
-    <div className="sh-feed-heading"><div><span className="sh-overline">A DIFFERENT KIND OF SOCIAL SPACE</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark"><i/> REAL PEOPLE. REAL SEMAS.</span></div>
+    <div className="sh-feed-heading"><div><span className="sh-overline">THE SEMAS PEOPLE ARE SHARING</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark">SHARE · RESPOND · KEEP</span></div>
     <form className="sf-composer" onSubmit={publish}>
       <div className="sf-composer-top"><Avatar author={currentAuthor}/><div><b>What’s on your mind?</b><span>Make it a sema. Give the room something to respond to.</span></div><span className="sf-composer-mark">S<span>.</span></span></div>
       <div className="sf-format-grid">

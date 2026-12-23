@@ -188,7 +188,7 @@ export default function PingsExperience({ initialPings, currentUserId, currentAu
   return (
     <main className="pg-page">
       <header className="pg-topbar">
-        <Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</a>
+        <Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</Link>
         <Link href="/app/pings" className="pg-wordmark">pings<span>.</span></Link>
         <button type="button" className="pg-create" onClick={() => setShowComposer(true)}><Plus size={17}/> Create a Ping</button>
       </header>

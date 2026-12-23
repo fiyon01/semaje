@@ -903,7 +903,7 @@
 .sf-create-modal .sf-format-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sf-create-modal .sf-composer textarea{min-height:135px}
 .sf-create-modal .sf-composer-bottom{flex-wrap:wrap}
-.sh-home-stream .sf-composer{display:none!important}
+
 
 /* Connect: shared compact header, immediate directory access and dense cards */
 .connect-page-rebuilt{min-height:100vh;background:#f7f7fb}

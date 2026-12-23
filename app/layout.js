@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./pings.css";
 
 export const metadata = {
   title: "SEMAJE — Make life more connected",

@@ -12,7 +12,7 @@ const soonItems = [
   { label: "Marketplace", icon: Store },
 ];
 
-export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, initialSemaCards, cardsUnavailable, currentUserId }) {
+export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, initialSemaCards, cardsUnavailable, currentUserId, suggestedPeople = [] }) {
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 
@@ -64,7 +64,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
 
           <PingsRail initialPings={initialPings || []} initialSemaCards={initialSemaCards || []} unavailable={pingsUnavailable} cardsUnavailable={cardsUnavailable} currentAuthor={profile} />
 
-          <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable}/>
+          <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable} suggestedPeople={suggestedPeople}/>
 
           <footer className="sh-footer"><span className="sh-footer-logo">semaje<span>.</span></span><span>MAKE ROOM FOR WHAT’S NEXT.</span><Link href="/app/profile">Keep growing, at your pace ↗</Link></footer>
         </div>

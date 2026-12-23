@@ -30,7 +30,7 @@ function Avatar({author}) {
   return <span className="sf-avatar">{author?.avatar_url ? <img src={author.avatar_url} alt=""/> : name.slice(0,1).toUpperCase()}</span>;
 }
 
-export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true }) {
+export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true, createOpen = false, onCreateClose = () => {} }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [posts,setPosts] = useState(initialPosts || []);
@@ -142,7 +142,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
 
   return <section className="sh-feed-area sf-area">
     <div className="sh-feed-heading"><div><span className="sh-overline">THE SEMAS PEOPLE ARE SHARING</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark">SHARE · RESPOND · KEEP</span></div>
-    <form className="sf-composer" onSubmit={publish}>
+    {createOpen ? <div className="sf-create-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !publishing) onCreateClose(); }}><section className="sf-create-modal" role="dialog" aria-modal="true" aria-labelledby="sf-create-title"><header><div><span>YOUR VOICE BELONGS HERE</span><h2 id="sf-create-title">Story yako.</h2><p>Share a thought, ask a question, teach something or celebrate a small win.</p></div><button type="button" onClick={onCreateClose} disabled={publishing} aria-label="Close composer"><X size={19}/></button></header><form className="sf-composer" onSubmit={publish}>
       <div className="sf-composer-top"><Avatar author={currentAuthor}/><div><b>What’s on your mind?</b><span>Make it a sema. Give the room something to respond to.</span></div><span className="sf-composer-mark">S<span>.</span></span></div>
       <div className="sf-format-grid">
         {FORMATS.map(({id,label,hint,icon:Icon,color})=><button key={id} type="button" className={"sf-format "+(kind===id?"selected":"")} onClick={()=>setKind(id)}><span className={"sf-format-icon "+color}><Icon size={15}/></span><span><b>{label}</b><small>{hint}</small></span></button>)}
@@ -151,7 +151,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
       {preview && <div className="sf-image-preview"><img src={preview} alt="Image preview"/><button type="button" onClick={()=>setMedia(null)} aria-label="Remove image"><X size={16}/></button></div>}
       <div className="sf-composer-bottom"><label className="sf-add-image"><ImagePlus size={16}/> Add a photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>setMedia(event.target.files?.[0]||null)}/></label><span>{body.length}/1800</span><button type="submit" disabled={publishing||!body.trim()}>{publishing?<LoaderCircle className="sf-spin" size={15}/>:<Send size={15}/>} {publishing?"Sharing…":"Share your sema"}</button></div>
       {notice && <p className="sf-notice" role="status">{notice}</p>}
-    </form>
+    </form></section></div> : null}
 
     <div className="sf-stream-head"><div><span className="sh-overline">PICK UP A THREAD</span><h3>What’s being said</h3></div><span className="sf-count">{visiblePosts.length} {visiblePosts.length===1?"sema":"semas"}</span></div>
     <div className="sf-filters" role="tablist" aria-label="Filter semas">

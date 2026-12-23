@@ -13,7 +13,7 @@ const soonItems = [
   { label: "Marketplace", icon: Store },
 ];
 
-export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, currentUserId }) {
+export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, initialSemaCards, cardsUnavailable, currentUserId }) {
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 
@@ -62,7 +62,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
             <Link href="/app/discover" className="sh-discover-pill">Find your next spark <ArrowUpRight size={16}/></Link>
           </section>
 
-          <PingsRail initialPings={initialPings || []} unavailable={pingsUnavailable} currentAuthor={profile} />
+          <PingsRail initialPings={initialPings || []} initialSemaCards={initialSemaCards || []} unavailable={pingsUnavailable} cardsUnavailable={cardsUnavailable} currentAuthor={profile} />
 
           <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable}/>
 
@@ -74,7 +74,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
         <div className="sh-rail-top"><span>YOUR LITTLE CORNER</span><span className="sh-online-dot"/></div>
         <div className="sh-rail-card sh-interest-card">
           <div className="sh-rail-icon"><Sparkles size={17}/></div>
-          <span className="sh-overline">THINGS YOU'RE INTO</span>
+          <span className="sh-overline">THINGS YOU&apos;RE INTO</span>
           <h3>Your curiosity<br/><em>has a home.</em></h3>
           {interests.length ? <div className="sh-interest-tags">{interests.slice(0,7).map(item=><span key={item}>{item}</span>)}</div> : <p>Add a few interests to make discovery feel more like you.</p>}
           <Link href="/app/profile">Shape your interests <ArrowUpRight size={14}/></Link>

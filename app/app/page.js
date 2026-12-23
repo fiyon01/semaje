@@ -65,6 +65,23 @@ export default async function AppHomePage() {
     }));
   }
 
+  const { data: cardRows, error: cardsError } = await supabase
+    .from("semaje_sema_cards")
+    .select("id,author_id,body,theme,font_style,motion,created_at")
+    .order("created_at", { ascending: false })
+    .limit(8);
+
+  let initialSemaCards = [];
+  if (!cardsError && cardRows?.length) {
+    const cardAuthorIds = [...new Set(cardRows.map(row => row.author_id))];
+    const { data: cardPeople } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,avatar_url")
+      .in("id", cardAuthorIds);
+    const cardPeopleById = Object.fromEntries((cardPeople || []).map(person => [person.id, person]));
+    initialSemaCards = cardRows.map(row => ({ ...row, author: cardPeopleById[row.author_id] || {} }));
+  }
+
   const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
 
@@ -77,6 +94,8 @@ export default async function AppHomePage() {
       feedUnavailable={Boolean(feedError)}
       initialPings={initialPings}
       pingsUnavailable={Boolean(pingsError)}
+      initialSemaCards={initialSemaCards}
+      cardsUnavailable={Boolean(cardsError)}
       currentUserId={user.id}
     />
   );

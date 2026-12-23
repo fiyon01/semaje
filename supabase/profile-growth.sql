@@ -46,3 +46,4 @@ create policy "Users can delete their own avatar" on storage.objects for delete 
 -- Explicit Story Yako completion state. Existing growth profiles completed the earlier flow.
 alter table public.profile_private add column if not exists onboarding_completed boolean not null default false;
 update public.profile_private set onboarding_completed=true where onboarding_completed=false;
+\n\n-- Public interest tags are intentionally separate from private growth answers.\nalter table public.profiles add column if not exists public_interests text[] not null default '{}';\nupdate public.profiles p set public_interests=pp.interests from public.profile_private pp where pp.user_id=p.id and cardinality(p.public_interests)=0 and cardinality(pp.interests)>0;\n

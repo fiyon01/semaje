@@ -300,6 +300,7 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
       </section>
 
       {notice && <p className="pg-notice" role="status">{notice}</p>}
+      {cardsUnavailable && <p className="pg-card-setup-note">Sema Cards are not enabled yet. Run <code>supabase/sema-cards.sql</code> in your Supabase SQL Editor to publish and display them.</p>}
 
       {semaCards.length > 0 && (
         <section className="pg-cards-section">

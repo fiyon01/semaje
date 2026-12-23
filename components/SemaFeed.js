@@ -151,7 +151,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
       {preview && <div className="sf-image-preview"><img src={preview} alt="Image preview"/><button type="button" onClick={()=>setMedia(null)} aria-label="Remove image"><X size={16}/></button></div>}
       <div className="sf-composer-bottom"><label className="sf-add-image"><ImagePlus size={16}/> Add a photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>setMedia(event.target.files?.[0]||null)}/></label><span>{body.length}/1800</span><button type="submit" disabled={publishing||!body.trim()}>{publishing?<LoaderCircle className="sf-spin" size={15}/>:<Send size={15}/>} {publishing?"Sharing…":"Share your sema"}</button></div>
       {notice && <p className="sf-notice" role="status">{notice}</p>}
-    </form>
+    </form></section></div> : null}
 
     <div className="sf-stream-head"><div><span className="sh-overline">PICK UP A THREAD</span><h3>What’s being said</h3></div><span className="sf-count">{visiblePosts.length} {visiblePosts.length===1?"sema":"semas"}</span></div>
     <div className="sf-filters" role="tablist" aria-label="Filter semas">

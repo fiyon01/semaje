@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowLeft, Clapperboard, Heart, LoaderCircle, Plus, Volume2, VolumeX, X, Play, Pause, Sparkles, Video, UploadCloud, Type, Palette, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clapperboard, Heart, LoaderCircle, Plus, Volume2, VolumeX, X, Play, Pause, Sparkles, Video, UploadCloud, Type, Palette, Check } from "lucide-react";
 
 function timeLabel(value) {
   const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
@@ -287,8 +287,87 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
     }
   }
 
+  const selectedPing = selectedPingId ? pings.find(item => item.id === selectedPingId) : null;
+  const selectedCard = selectedCardId ? semaCards.find(item => item.id === selectedCardId) : null;
+
+  useEffect(() => {
+    if (!selectedPingId) return;
+    const video = videoRefs.current.get(selectedPingId);
+    if (!video) return;
+    video.muted = muted;
+    video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    return () => video.pause();
+  }, [selectedPingId, muted]);
+
   if (feedUnavailable) {
     return <main className="pg-page"><header className="pg-topbar"><Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</Link><b>pings<span>.</span></b></header><section className="pg-setup"><Clapperboard size={30}/><h1>Pings are almost ready.</h1><p>Run the Pings database migration in your Supabase project to turn on video publishing.</p></section></main>;
+  }
+
+  if (selectedCard) {
+    return (
+      <main className="pg-page pg-detail-page">
+        <header className="pg-topbar pg-detail-topbar">
+          <Link href="/app/pings" className="pg-back"><ArrowLeft size={17}/> Back to Pings</Link>
+          <Link href="/app" className="pg-wordmark">semaje<span>.</span></Link>
+          <Link href="/app" className="pg-detail-home">Home <ArrowUpRight size={14}/></Link>
+        </header>
+        <section className="pg-card-detail">
+          <span className="pg-detail-kicker"><Sparkles size={14}/> A THOUGHT WORTH KEEPING</span>
+          <article className={`pg-card-detail-canvas pg-sema-card theme-${selectedCard.theme || "midnight"} font-${selectedCard.font_style || "modern"} motion-${selectedCard.motion || "none"}`}>
+            <span className="pg-sema-card-label">✳ SEMA CARD</span>
+            <strong>{selectedCard.body}</strong>
+            <footer>
+              <span className="pg-detail-author"><Avatar author={selectedCard.author}/><span><b>{selectedCard.author?.full_name || "SEMAJE member"}</b><small>{selectedCard.author?.username ? "@" + selectedCard.author.username : "SEMAJE creator"}</small></span></span>
+              <time>{timeLabel(selectedCard.created_at)}</time>
+            </footer>
+          </article>
+          <div className="pg-card-detail-bottom">
+            <p>One thought can start a whole conversation. What does this bring to mind?</p>
+            <Link href="/app/pings" className="pg-detail-explore">Explore more Pings and Sema Cards <ArrowUpRight size={15}/></Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (selectedPing) {
+    return (
+      <main className="pg-page pg-detail-page">
+        <header className="pg-topbar pg-detail-topbar">
+          <Link href="/app/pings" className="pg-back"><ArrowLeft size={17}/> Back to Pings</Link>
+          <Link href="/app" className="pg-wordmark">semaje<span>.</span></Link>
+          <Link href="/app" className="pg-detail-home">Home <ArrowUpRight size={14}/></Link>
+        </header>
+        <section className="pg-ping-detail">
+          <div className="pg-ping-detail-copy">
+            <span className="pg-detail-kicker"><Clapperboard size={14}/> A MOMENT FROM THE COMMUNITY</span>
+            <div className="pg-detail-author pg-ping-author"><Avatar author={selectedPing.author}/><span><b>{selectedPing.author?.full_name || "SEMAJE member"}</b><small>{selectedPing.author?.username ? "@" + selectedPing.author.username + " · " : ""}{timeLabel(selectedPing.created_at)}</small></span></div>
+            {selectedPing.caption && <p className="pg-detail-caption">{selectedPing.caption}</p>}
+            <div className="pg-detail-ping-actions">
+              <button type="button" className={selectedPing.resonated ? "is-on" : ""} onClick={() => toggleResonance(selectedPing)} disabled={resonating[selectedPing.id]}>
+                <Heart size={19} fill={selectedPing.resonated ? "currentColor" : "none"}/> <b>{selectedPing.resonance_count || 0}</b> Resonate
+              </button>
+              <button type="button" onClick={() => setMuted(value => !value)}>{muted ? <VolumeX size={18}/> : <Volume2 size={18}/>} {muted ? "Sound off" : "Sound on"}</button>
+            </div>
+            <Link href="/app/pings" className="pg-detail-explore">Explore more Pings <ArrowUpRight size={15}/></Link>
+          </div>
+          <div className="pg-ping-detail-media">
+            <video
+              ref={node => { if (node) videoRefs.current.set(selectedPing.id, node); else videoRefs.current.delete(selectedPing.id); }}
+              src={selectedPing.video_url}
+              autoPlay
+              playsInline
+              loop
+              muted={muted}
+              controls
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+              aria-label={selectedPing.caption || "SEMAJE Ping video"}
+            />
+          </div>
+        </section>
+      </main>
+    );
   }
 
   return (

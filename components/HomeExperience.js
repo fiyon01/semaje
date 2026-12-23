@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { House, Compass, Users, Clapperboard, UserRound, ArrowUpRight, Search, Sparkles, Plus, GraduationCap } from "lucide-react";
+import { House, Compass, Users, Clapperboard, UserRound, ArrowUpRight, Search, Sparkles, Plus } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import SemaFeed from "@/components/SemaFeed";
 import PingsRail from "@/components/PingsRail";
@@ -29,10 +29,6 @@ export default function HomeExperience({
         <div className="sh-redesign-nav-label">YOUR SPACE</div>
         <nav className="sh-nav sh-redesign-nav" aria-label="Main navigation">
           {navigation.map(({href,label,icon:Icon}) => <Link key={href} href={href} className={href === "/app" ? "is-current" : ""}><Icon size={18} strokeWidth={href === "/app" ? 2.2 : 1.8}/><span>{label}</span>{href === "/app" ? <i/> : null}</Link>)}
-        </nav>
-        <div className="sh-redesign-nav-label sh-redesign-nav-label-lower">YOUR IDENTITY</div>
-        <nav className="sh-nav sh-redesign-nav">
-          <Link href="/app/profile"><UserRound size={18}/><span>Your profile</span><ArrowUpRight size={13} className="sh-redesign-external"/></Link>
         </nav>
         <div className="sh-redesign-sidebar-bottom">
           <div className="sh-redesign-sidebar-note"><span>✳</span><p>Make room for what’s next.</p></div>
@@ -91,7 +87,6 @@ export default function HomeExperience({
           <span>KEEP EXPLORING</span>
           <Link href="/app/connect"><Users size={14}/> Find people <ArrowUpRight size={12}/></Link>
           <Link href="/app/discover"><Compass size={14}/> Explore ideas <ArrowUpRight size={12}/></Link>
-          <Link href="/app/profile"><GraduationCap size={14}/> Your growth <ArrowUpRight size={12}/></Link>
         </section>
         <div className="sh-redesign-context-foot"><span>MAKE ROOM FOR ALL YOUR SIDES.</span><b>SEMAJE<span>.</span></b></div>
       </aside>

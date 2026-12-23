@@ -25,11 +25,11 @@ export default function AuthScreen({ mode }) {
           email, password,
           options: {
             data: { full_name: String(values.get("name") || "").trim() },
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/app`,
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=/app/onboarding`,
           },
         });
         if (authError) throw authError;
-        if (data.session) { router.push("/app"); router.refresh(); }
+        if (data.session) { router.push("/app/onboarding"); router.refresh(); }
         else setNotice("Account created. Check your email for the confirmation link, then return to log in.");
       } else {
         const { error: authError } = await supabase.auth.signInWithPassword({ email, password });

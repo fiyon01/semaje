@@ -4,7 +4,7 @@ import HomeExperience from "@/components/HomeExperience";
 
 export const metadata = {
   title: "Home | SEMAJE",
-  description: "Your space to discover ideas, people and possibilities on SEMAJE.",
+  description: "Your space to share ideas, learn in public and find your people.",
 };
 
 export default async function AppHomePage() {
@@ -13,14 +13,49 @@ export default async function AppHomePage() {
   if (error || !user) redirect("/login");
 
   const [{ data: profile }, { data: growth }] = await Promise.all([
-    supabase.from("profiles").select("full_name,avatar_url").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("id,full_name,username,avatar_url").eq("id", user.id).maybeSingle(),
     supabase.from("profile_private").select("interests,onboarding_completed").eq("user_id", user.id).maybeSingle(),
   ]);
-
   if (!growth || !growth.onboarding_completed) redirect("/app/onboarding");
+
+  const { data: rows, error: feedError } = await supabase
+    .from("semaje_posts")
+    .select("id,author_id,kind,body,media_url,media_alt,created_at")
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  let initialPosts = [];
+  if (!feedError && rows?.length) {
+    const postIds = rows.map(row => row.id);
+    const authorIds = [...new Set(rows.map(row => row.author_id))];
+    const [{ data: people }, { data: resonances }, { data: keeps }, { data: replies }] = await Promise.all([
+      supabase.from("profiles").select("id,full_name,username,avatar_url").in("id", authorIds),
+      supabase.from("semaje_resonances").select("post_id,user_id").in("post_id", postIds),
+      supabase.from("semaje_keeps").select("post_id").eq("user_id", user.id).in("post_id", postIds),
+      supabase.from("semaje_replies").select("post_id").in("post_id", postIds),
+    ]);
+    const peopleById = Object.fromEntries((people || []).map(person => [person.id, person]));
+    initialPosts = rows.map(row => ({
+      ...row,
+      author: peopleById[row.author_id] || {},
+      resonance_count: (resonances || []).filter(item => item.post_id === row.id).length,
+      resonated: (resonances || []).some(item => item.post_id === row.id && item.user_id === user.id),
+      kept: (keeps || []).some(item => item.post_id === row.id),
+      reply_count: (replies || []).filter(item => item.post_id === row.id).length,
+    }));
+  }
 
   const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
 
-  return <HomeExperience profile={profile || {}} firstName={firstName} interests={growth.interests || []}/>;
+  return (
+    <HomeExperience
+      profile={profile || {}}
+      firstName={firstName}
+      interests={growth.interests || []}
+      initialPosts={initialPosts}
+      feedUnavailable={Boolean(feedError)}
+      currentUserId={user.id}
+    />
+  );
 }

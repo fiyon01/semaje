@@ -30,7 +30,7 @@ function Avatar({author}) {
   return <span className="sf-avatar">{author?.avatar_url ? <img src={author.avatar_url} alt=""/> : name.slice(0,1).toUpperCase()}</span>;
 }
 
-export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [] }) {
+export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [posts,setPosts] = useState(initialPosts || []);
@@ -56,7 +56,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
   useEffect(() => { setPosts(initialPosts || []); },[initialPosts]);
 
   const visiblePosts = posts.filter(post => filter === "all" || post.kind === filter);
-  const peopleSuggestions = <PeopleSuggestions people={suggestedPeople} currentUserId={currentUserId}/>;
+  const peopleSuggestions = <PeopleSuggestions people={suggestedPeople} currentUserId={currentUserId} connectionAvailable={connectionAvailable}/>;
 
   async function publish(event) {
     event.preventDefault();

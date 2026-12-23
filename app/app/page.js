@@ -8,6 +8,8 @@ export default async function AppHomePage() {
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("full_name, username, bio, avatar_url, avatar_preset, headline").eq("id", user.id).maybeSingle();
+  const { data: growthProfile } = await supabase.from("profile_private").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (!growthProfile) redirect("/app/onboarding");
   const name = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   return <main className="app-home">
     <header className="app-home-header"><Link href="/" className="brand"><span className="brand-mark">s<span>.</span></span><span>semaje</span></Link><nav className="app-header-actions"><Link className="app-profile-link" href="/app/profile">Edit your profile ↗</Link><SignOutButton /></nav></header>

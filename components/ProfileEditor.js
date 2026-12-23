@@ -69,7 +69,7 @@ export default function ProfileEditor({ user, profile, privateProfile }) {
     if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){setError("Username must be 3–24 characters using letters, numbers or underscores.");setBusy(false);return}
     const {error:profileError}=await supabase.from("profiles").update({
       full_name:form.full_name.trim(),username:username||null,headline:form.headline.trim(),bio:form.bio.trim(),
-      location:form.location.trim(),languages:form.languages,avatar_url:form.avatar_url||null,avatar_preset:form.avatar_url?null:form.avatar_preset
+      location:form.location.trim(),languages:form.languages,public_interests:form.interests,avatar_url:form.avatar_url||null,avatar_preset:form.avatar_url?null:form.avatar_preset
     }).eq("id",user.id);
     if(profileError){setError(profileError.code==="23505"?"That username is already taken. Try another one.":profileError.message);setBusy(false);return}
     const {error:privateError}=await supabase.from("profile_private").upsert({

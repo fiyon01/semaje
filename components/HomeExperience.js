@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store, PenLine } from "lucide-react";
+import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import SemaFeed from "@/components/SemaFeed";
 
@@ -14,7 +13,6 @@ const soonItems = [
 ];
 
 export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, currentUserId }) {
-  const [activeFeed, setActiveFeed] = useState("For you");
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 

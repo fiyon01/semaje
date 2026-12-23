@@ -9,7 +9,7 @@ function initials(person) {
   return (person.full_name || person.username || "S").trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase();
 }
 
-export default function PeopleSuggestions({ people = [], currentUserId }) {
+export default function PeopleSuggestions({ people = [], currentUserId, connectionAvailable = true }) {
   const [following,setFollowing] = useState([]);
   const [busy,setBusy] = useState([]);
   const [notice,setNotice] = useState("");
@@ -17,7 +17,7 @@ export default function PeopleSuggestions({ people = [], currentUserId }) {
   useEffect(()=>{ if(!open)return; const close=e=>{if(e.key==="Escape")setOpen(false)}; window.addEventListener("keydown",close); return ()=>window.removeEventListener("keydown",close); },[open]);
 
   async function toggleFollow(person) {
-    if (busy.includes(person.id)) return;
+    if (!connectionAvailable || busy.includes(person.id)) return;
     const active = following.includes(person.id);
     setBusy(old=>[...old,person.id]);
     const supabase=createClient();
@@ -41,12 +41,12 @@ export default function PeopleSuggestions({ people = [], currentUserId }) {
           <span className="sf-person-avatar">{person.avatar_url?<img src={person.avatar_url} alt=""/>:initials(person)}</span>
           <span className="sf-person-copy"><b>{person.full_name||"SEMAJE member"}</b><small>@{person.username||"member"}</small>{person.headline?<em>{person.headline}</em>:null}</span>
         </Link>
-        <button type="button" onClick={()=>toggleFollow(person)} disabled={busy.includes(person.id)} className={following.includes(person.id)?"is-following":""}>
+        <button type="button" onClick={()=>toggleFollow(person)} disabled={!connectionAvailable||busy.includes(person.id)} className={following.includes(person.id)?"is-following":""}>
           {following.includes(person.id)?<><Check size={13}/> Following</>:<><UserPlus size={13}/> Follow</>}
         </button>
       </article>)}
     </div>
-    {notice?<p className="sf-people-notice" role="status">{notice}</p>:null}
+    {!connectionAvailable?<p className="sf-people-notice" role="status">Following will be available after the Connect database setup is complete.</p>:null}{notice?<p className="sf-people-notice" role="status">{notice}</p>:null}
     {open?<div className="sf-people-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setOpen(false)}}><section className="sf-people-modal" role="dialog" aria-modal="true" aria-labelledby="sf-people-modal-title"><header><div><span>GOOD THINGS HAPPEN TOGETHER</span><h3 id="sf-people-modal-title">People worth meeting<span>.</span></h3><p>Take a moment to explore these members before following.</p></div><button type="button" onClick={()=>setOpen(false)} aria-label="Close people suggestions"><X size={18}/></button></header><div className="sf-modal-people">{people.slice(0,4).map(person=><article className="sf-modal-person" key={person.id}><Link href={person.username?"/app/members/"+encodeURIComponent(person.username):"/app/connect"} onClick={()=>setOpen(false)} className="sf-person-main"><span className="sf-person-avatar">{person.avatar_url?<img src={person.avatar_url} alt=""/>:initials(person)}</span><span className="sf-person-copy"><b>{person.full_name||"SEMAJE member"}</b><small>@{person.username||"member"}</small>{person.headline?<em>{person.headline}</em>:null}{person.bio?<em>{person.bio}</em>:null}</span></Link><button type="button" onClick={()=>toggleFollow(person)} disabled={busy.includes(person.id)} className={following.includes(person.id)?"is-following":""}>{following.includes(person.id)?<><Check size={13}/> Following</>:<><UserPlus size={13}/> Follow</>}</button></article>)}</div><footer><span>Profiles let you learn more before deciding to follow.</span><Link href="/app/connect" onClick={()=>setOpen(false)}>Explore everyone <ArrowUpRight size={14}/></Link></footer></section></div>:null}
   </section>;
 }

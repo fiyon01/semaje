@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store, PenLine } from "lucide-react";
+import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
+import SemaFeed from "@/components/SemaFeed";
 
 const soonItems = [
   { label: "Connect", icon: Users },
@@ -12,8 +12,7 @@ const soonItems = [
   { label: "Marketplace", icon: Store },
 ];
 
-export default function HomeExperience({ profile, firstName, interests }) {
-  const [activeFeed, setActiveFeed] = useState("For you");
+export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, currentUserId }) {
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 
@@ -78,23 +77,7 @@ export default function HomeExperience({ profile, firstName, interests }) {
             </div>
           </section>
 
-          <section className="sh-feed-area">
-            <div className="sh-feed-heading">
-              <div><span className="sh-overline">THE CONVERSATION STARTS HERE</span><h2>Your feed<span>.</span></h2><p>A home for ideas, questions, progress and everyday moments.</p></div>
-              <Link href="/app/discover" className="sh-feed-explore">Explore topics <ArrowUpRight size={15}/></Link>
-            </div>
-            <div className="sh-feed-tabs" role="tablist" aria-label="Feed view">
-              {["For you","Following","Learning","Communities"].map(tab=><button type="button" role="tab" aria-selected={activeFeed===tab} className={activeFeed===tab?"active":""} key={tab} onClick={()=>setActiveFeed(tab)}>{tab}</button>)}
-            </div>
-            <div className="sh-feed-empty">
-              <div className="sh-empty-art" aria-hidden="true"><div className="sh-empty-orbit"/><div className="sh-empty-sun">✳</div><div className="sh-empty-note"><PenLine size={20}/></div><div className="sh-empty-dot dot-one"/><div className="sh-empty-dot dot-two"/></div>
-              <span className="sh-empty-kicker">A FRESH PAGE</span>
-              <h3>{activeFeed==="For you" ? "Your feed is finding its rhythm." : "Your " + activeFeed.toLowerCase() + " feed starts here."}</h3>
-              <p>SEMAJE is just getting its conversations started. Explore a few interests, meet people and help make this space feel alive.</p>
-              <Link href="/app/discover" className="sh-empty-action"><Sparkles size={16}/> Find something to talk about <ArrowUpRight size={15}/></Link>
-              <span className="sh-empty-footnote">No made-up posts. Just real people and real moments as they arrive.</span>
-            </div>
-          </section>
+          <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable}/>
 
           <footer className="sh-footer"><span className="sh-footer-logo">semaje<span>.</span></span><span>MAKE ROOM FOR WHAT’S NEXT.</span><Link href="/app/profile">Keep growing, at your pace ↗</Link></footer>
         </div>

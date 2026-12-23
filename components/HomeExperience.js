@@ -13,7 +13,7 @@ const soonItems = [
   { label: "Marketplace", icon: Store },
 ];
 
-export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, currentUserId }) {
+export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, initialSemaCards, cardsUnavailable, currentUserId }) {
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 
@@ -62,7 +62,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
             <Link href="/app/discover" className="sh-discover-pill">Find your next spark <ArrowUpRight size={16}/></Link>
           </section>
 
-          <PingsRail initialPings={initialPings || []} unavailable={pingsUnavailable} currentAuthor={profile} />
+          <PingsRail initialPings={initialPings || []} initialSemaCards={initialSemaCards || []} unavailable={pingsUnavailable} cardsUnavailable={cardsUnavailable} currentAuthor={profile} />
 
           <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable}/>
 

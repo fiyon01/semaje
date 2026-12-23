@@ -56,6 +56,26 @@ export default function ConnectExperience({ userId, initialPeople = [], initialF
   const [searchError, setSearchError] = useState("");
   const [busyIds, setBusyIds] = useState([]);
   const [notice, setNotice] = useState("");
+  const [peopleModalOpen, setPeopleModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!peopleModalOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function handleKeyDown(event) {
+      if (event.key === "Escape") setPeopleModalOpen(false);
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [peopleModalOpen]);
+
+  function openPeopleFinder() {
+    setActiveTab("discover");
+    setPeopleModalOpen(true);
+  }
 
   useEffect(() => {
     const term = query.trim();
@@ -155,7 +175,10 @@ export default function ConnectExperience({ userId, initialPeople = [], initialF
           <span className="connect-kicker"><i /> PEOPLE MAKE THE JOURNEY</span>
           <h1>Good things<br />happen <em>together.</em></h1>
           <p>Find people who share your curiosity, learn from different perspectives and build connections that go somewhere.</p>
-          <div className="connect-hero-note"><Users size={16} /><span>Start with a follow. Let the conversation grow from there.</span></div>
+          <div className="connect-hero-actions">
+            <button type="button" className="connect-primary-action" onClick={openPeopleFinder}>Discover people <ArrowUpRight size={16}/></button>
+            <span className="connect-hero-note"><Users size={16} /><span>Start with a follow. Let the conversation grow from there.</span></span>
+          </div>
         </div>
         <div className="connect-hero-art" aria-hidden="true">
           <div className="connect-orbit connect-orbit-one" />
@@ -174,7 +197,10 @@ export default function ConnectExperience({ userId, initialPeople = [], initialF
             <h2>Find your <em>people.</em></h2>
             <p>Discover members and choose whose journey you want to follow.</p>
           </div>
-          <div className="connect-member-count"><Users size={16} /><span>{followingIds.length} following</span></div>
+          <div className="connect-heading-actions">
+            <div className="connect-member-count"><Users size={16} /><span>{followingIds.length} following</span></div>
+            <button type="button" className="connect-open-finder" onClick={openPeopleFinder}><Search size={15}/> Open people finder</button>
+          </div>
         </div>
 
         <div className="connect-toolbar">
@@ -218,6 +244,50 @@ export default function ConnectExperience({ userId, initialPeople = [], initialF
       </section>
 
       <footer className="connect-footer"><Link href="/app">semaje<span>.</span></Link><span>MORE PEOPLE. MORE PERSPECTIVES. MORE POSSIBILITY.</span></footer>
+
+      {peopleModalOpen ? (
+        <div className="connect-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPeopleModalOpen(false); }}>
+          <section className="connect-people-modal" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+            <header className="connect-modal-header">
+              <div>
+                <span className="connect-overline">YOUR NEXT CONNECTION</span>
+                <h2 id="connect-modal-title">People worth <em>knowing.</em></h2>
+                <p>Explore members, learn a little about them and follow the journeys that interest you.</p>
+              </div>
+              <button type="button" className="connect-modal-close" onClick={() => setPeopleModalOpen(false)} aria-label="Close people finder"><X size={19}/></button>
+            </header>
+            <label className="connect-modal-search">
+              <Search size={17}/>
+              <input autoFocus value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by name or username…" aria-label="Search people in the people finder"/>
+              {query ? <button type="button" onClick={() => setQuery("")} aria-label="Clear search"><X size={15}/></button> : null}
+            </label>
+            <div className="connect-modal-results-head">
+              <span>{activeTab === "following" ? "YOUR CIRCLE" : "MEMBERS TO DISCOVER"}</span>
+              <span>{loadingSearch ? "SEARCHING…" : visiblePeople.length + (visiblePeople.length === 1 ? " PERSON" : " PEOPLE")}</span>
+            </div>
+            <div className="connect-modal-results">
+              {loadingSearch ? <div className="connect-modal-empty">Finding people<span>…</span></div> : null}
+              {!loadingSearch && visiblePeople.length ? visiblePeople.map(person => (
+                <article className="connect-modal-person" key={person.id}>
+                  <Link href={"/app/members/"+encodeURIComponent(person.username||person.id)} className="connect-modal-person-main" onClick={() => setPeopleModalOpen(false)}>
+                    <span className="connect-avatar">{person.avatar_url ? <img src={person.avatar_url} alt=""/> : <span>{initials(person)}</span>}</span>
+                    <span className="connect-modal-person-copy">
+                      <b>{person.full_name || person.username || "SEMAJE member"}</b>
+                      <small>@{person.username || "member"}{person.location ? " · " + person.location : ""}</small>
+                      <span>{person.headline || person.bio || "A member of the SEMAJE community."}</span>
+                    </span>
+                  </Link>
+                  <button type="button" className={followingIds.includes(person.id) ? "connect-follow-button following" : "connect-follow-button"} disabled={!connectionAvailable || busyIds.includes(person.id)} onClick={() => toggleFollow(person)}>
+                    {followingIds.includes(person.id) ? <><Check size={14}/> Following</> : <><UserPlus size={14}/> Follow</>}
+                  </button>
+                </article>
+              )) : null}
+              {!loadingSearch && !visiblePeople.length ? <div className="connect-modal-empty"><span>✳</span><b>No matches just yet.</b><p>Try a different name or username, or explore the full member list.</p></div> : null}
+            </div>
+            <footer className="connect-modal-footer"><span>Get to know someone before you follow.</span><button type="button" onClick={() => setPeopleModalOpen(false)}>Done</button></footer>
+          </section>
+        </div>
+      ) : null}
     </main>
   );
 }

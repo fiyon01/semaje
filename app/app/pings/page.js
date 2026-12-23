@@ -10,7 +10,9 @@ export const metadata = {
 export default async function PingsPage({ searchParams }) {
   const params = await searchParams;
   const selectedPingId = typeof params?.ping === "string" ? params.ping : null;
+  const selectedCardId = typeof params?.card === "string" ? params.card : null;
   const startWithComposer = params?.create === "1";
+  const startWithCardComposer = params?.create === "card";
   const supabase = await createClient();
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
@@ -44,5 +46,22 @@ export default async function PingsPage({ searchParams }) {
     }));
   }
 
-  return <PingsExperience initialPings={initialPings} currentUserId={user.id} currentAuthor={profile || {}} feedUnavailable={Boolean(pingsError)} selectedPingId={selectedPingId} startWithComposer={startWithComposer} />;
+  const { data: cardRows, error: cardsError } = await supabase
+    .from("semaje_sema_cards")
+    .select("id,author_id,body,theme,font_style,motion,created_at")
+    .order("created_at", { ascending: false })
+    .limit(20);
+
+  let initialSemaCards = [];
+  if (!cardsError && cardRows?.length) {
+    const cardAuthorIds = [...new Set(cardRows.map(row => row.author_id))];
+    const { data: cardPeople } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,avatar_url")
+      .in("id", cardAuthorIds);
+    const cardPeopleById = Object.fromEntries((cardPeople || []).map(person => [person.id, person]));
+    initialSemaCards = cardRows.map(row => ({ ...row, author: cardPeopleById[row.author_id] || {} }));
+  }
+
+  return <PingsExperience initialPings={initialPings} initialSemaCards={initialSemaCards} currentUserId={user.id} currentAuthor={profile || {}} feedUnavailable={Boolean(pingsError)} cardsUnavailable={Boolean(cardsError)} selectedPingId={selectedPingId} selectedCardId={selectedCardId} startWithComposer={startWithComposer} startWithCardComposer={startWithCardComposer} />;
 }

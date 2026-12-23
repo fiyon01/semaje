@@ -7,7 +7,7 @@ export default async function ConnectPage() {
   const {data:{user},error}=await supabase.auth.getUser();
   if(error||!user) redirect("/login");
   const [{data:members},{data:growth}] = await Promise.all([
-    supabase.from("profiles").select("id,full_name,username,headline,bio,location,avatar_url").neq("id",user.id).not("username","is",null).order("full_name",{ascending:true}).limit(60),
+    supabase.from("profiles").select("id,full_name,username,headline,bio,location,avatar_url,public_interests").neq("id",user.id).not("username","is",null).order("full_name",{ascending:true}).limit(60),
     supabase.from("profile_private").select("interests,onboarding_completed").eq("user_id",user.id).maybeSingle()
   ]);
   if(!growth||!growth.onboarding_completed) redirect("/app/onboarding");

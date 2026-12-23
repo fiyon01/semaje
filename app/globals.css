@@ -392,3 +392,55 @@
 .sf-setup>svg{color:#7658e9;width:28px;height:28px}
 @media(max-width:760px){.sf-composer{padding:13px 12px 11px;margin:13px 0 25px}.sf-composer-top>div span{font-size:7px}.sf-format-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:13px 0 8px}.sf-format{padding:8px 7px}.sf-format b{font-size:8px}.sf-format small{font-size:7px}.sf-composer textarea{min-height:75px;font-size:11px}.sf-composer-bottom{gap:8px}.sf-composer-bottom>button{padding:10px;font-size:7px}.sf-add-image{font-size:7px}.sf-post{padding:14px 12px 10px}.sf-post-body{font-size:10px}.sf-post-actions{gap:0}.sf-post-actions button{padding:6px 5px;font-size:7px}.sf-post-actions button svg{width:14px}.sf-kind{font-size:6px;padding:5px 6px}.sf-live-mark{display:none}}
 @media(max-width:390px){.sf-post-actions button{gap:4px}.sf-post-actions button span{font-size:6px}.sf-composer-bottom>button{gap:4px}.sf-composer-bottom>button svg{width:13px}}
+
+
+/* Home Pings rail */
+.sh-pings{margin:0 0 38px;min-width:0}
+.sh-pings-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:15px}
+.sh-pings-heading h2{font:800 24px/1.1 Manrope,sans-serif;letter-spacing:-1.1px;margin:6px 0 4px;color:#19182e}
+.sh-pings-heading h2 span{color:#795ce8;font-size:16px}
+.sh-pings-heading p{font-size:10px;color:#898696;margin:0}
+.sh-pings-view-all{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #e8e5ef;border-radius:7px;color:#6f53dc;font-size:9px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s}
+.sh-pings-view-all:hover{background:#f0edff;border-color:#d9d0ff}
+.sh-pings-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#d8d2ed transparent}
+.sh-pings-rail::-webkit-scrollbar{height:5px}
+.sh-pings-rail::-webkit-scrollbar-thumb{background:#d8d2ed;border-radius:8px}
+.sh-ping-card,.sh-ping-create-card{position:relative;display:block;flex:0 0 150px;height:224px;overflow:hidden;border-radius:13px;isolation:isolate;scroll-snap-align:start;background:#242039;box-shadow:0 4px 14px #1b18300d;transition:transform .25s ease,box-shadow .25s ease}
+.sh-ping-card:hover,.sh-ping-card:focus-visible,.sh-ping-create-card:hover,.sh-ping-create-card:focus-visible{transform:translateY(-5px);box-shadow:0 15px 30px #1b183026;outline:none}
+.sh-ping-card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:linear-gradient(145deg,#b7a5ec,#242039)}
+.sh-ping-card-shade{position:absolute;inset:0;background:linear-gradient(180deg,#11101b65 0%,transparent 33%,#11101b12 48%,#11101bd9 100%);pointer-events:none}
+.sh-ping-card-top{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between}
+.sh-ping-card-label{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #ffffff4a;border-radius:5px;background:#17152870;color:#fff;font-size:7px;letter-spacing:1px;font-weight:900;backdrop-filter:blur(8px)}
+.sh-ping-card-index{color:#ffffffbd;font:800 9px Manrope,sans-serif;letter-spacing:1px}
+.sh-ping-card-play{position:absolute;top:46%;left:50%;display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffffb8;border-radius:50%;background:#ffffffdf;color:#7153df;transform:translate(-50%,-50%) scale(.88);opacity:.9;transition:opacity .2s,transform .2s}
+.sh-ping-card:hover .sh-ping-card-play,.sh-ping-card:focus-visible .sh-ping-card-play{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+.sh-ping-card-bottom{position:absolute;left:11px;right:11px;bottom:12px;color:#fff}
+.sh-ping-card-author{display:flex;align-items:center;gap:6px;min-width:0;margin-bottom:8px}
+.sh-ping-card-author img,.sh-ping-card-author b{width:23px;height:23px;flex:0 0 23px;border:1.5px solid #ffffffb8;border-radius:50%;object-fit:cover}
+.sh-ping-card-author b{display:grid;place-items:center;background:#d8f36b;color:#28243c;font-size:9px}
+.sh-ping-card-author>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;font-weight:800;text-shadow:0 1px 8px #000}
+.sh-ping-card-bottom strong{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font:700 12px/1.35 Manrope,sans-serif;letter-spacing:-.2px;text-shadow:0 1px 9px #000}
+.sh-ping-create-card{display:flex;flex-direction:column;justify-content:space-between;padding:16px 13px;background:radial-gradient(circle at 80% 20%,#8068d8 0,transparent 35%),linear-gradient(150deg,#25213e,#171528 75%);color:#fff}
+.sh-ping-create-orbit{position:absolute;display:block;border:1px solid #ffffff38;border-radius:50%;pointer-events:none}
+.sh-ping-create-orbit-one{width:130px;height:130px;top:26px;right:-45px}
+.sh-ping-create-orbit-two{width:100px;height:155px;top:12px;right:-28px;transform:rotate(40deg);border-style:dashed}
+.sh-ping-create-plus{position:relative;z-index:1;display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#d8f36b;color:#25213e;box-shadow:0 7px 20px #0003}
+.sh-ping-create-copy{position:relative;z-index:1;display:grid;gap:5px}
+.sh-ping-create-copy b{font:800 16px/1.1 Manrope,sans-serif;letter-spacing:-.5px}
+.sh-ping-create-copy span{max-width:115px;color:#d4d0e3;font-size:9px;line-height:1.5}
+.sh-ping-create-cta{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #ffffff26;color:#d8f36b;font-size:8px;font-weight:900}
+.sh-ping-rail-state{flex:1 0 210px;min-width:190px;min-height:224px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:18px;border:1px dashed #dcd8e8;border-radius:13px;background:#fff;color:#7658e8}
+.sh-ping-rail-state b{font:800 12px Manrope,sans-serif;color:#29263e}
+.sh-ping-rail-state span{max-width:150px;color:#898696;font-size:9px;line-height:1.6}
+@media(max-width:700px){
+  .sh-pings{margin-bottom:30px}
+  .sh-pings-heading h2{font-size:22px}
+  .sh-pings-heading p{font-size:9px}
+  .sh-pings-rail{gap:10px;margin-right:-2px;padding-bottom:10px}
+  .sh-ping-card,.sh-ping-create-card{flex-basis:137px;height:205px;border-radius:12px}
+  .sh-ping-create-card{padding:13px 11px}
+  .sh-ping-card-bottom strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sh-ping-card,.sh-ping-create-card,.sh-ping-card-play{transition:none}
+}

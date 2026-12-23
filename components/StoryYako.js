@@ -29,7 +29,7 @@ export default function StoryYako({user,profile,privateProfile}){
   setBusy(true);setError("");
   const supabase=createClient(),username=data.username.trim().toLowerCase();
   if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){setError("Use 3–24 letters, numbers or underscores for your username.");setBusy(false);setStep(2);return}
-  const {error:pError}=await supabase.from("profiles").update({full_name:data.full_name.trim(),username:username||null,bio:data.bio.trim(),avatar_url:data.avatar_url||null,avatar_preset:data.avatar_url?null:data.avatar_preset}).eq("id",user.id);
+  const {error:pError}=await supabase.from("profiles").update({full_name:data.full_name.trim(),username:username||null,bio:data.bio.trim(),public_interests:data.interests,avatar_url:data.avatar_url||null,avatar_preset:data.avatar_url?null:data.avatar_preset}).eq("id",user.id);
   if(pError){setError(pError.code==="23505"?"That username is already taken. Try another.":pError.message);setBusy(false);setStep(2);return}
   const {error:gError}=await supabase.from("profile_private").upsert({user_id:user.id,interests:data.interests,goals:data.goals.trim(),skills:data.skills,aspirations:data.aspirations.trim(),onboarding_completed:true},{onConflict:"user_id"});
   if(gError){setError(gError.message);setBusy(false);return}

@@ -20,14 +20,14 @@ function Avatar({ author }) {
   return <span className="pg-avatar">{author?.avatar_url ? <img src={author.avatar_url} alt="" /> : name.slice(0, 1).toUpperCase()}</span>;
 }
 
-export default function PingsExperience({ initialPings, currentUserId, currentAuthor, feedUnavailable }) {
+export default function PingsExperience({ initialPings, currentUserId, currentAuthor, feedUnavailable, selectedPingId, startWithComposer }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [pings, setPings] = useState(initialPings || []);
-  const [activeId, setActiveId] = useState(initialPings?.[0]?.id || null);
+  const [activeId, setActiveId] = useState(selectedPingId && initialPings?.some(ping => ping.id === selectedPingId) ? selectedPingId : (initialPings?.[0]?.id || null));
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
-  const [showComposer, setShowComposer] = useState(false);
+  const [showComposer, setShowComposer] = useState(Boolean(startWithComposer));
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
   const [caption, setCaption] = useState("");
@@ -39,8 +39,8 @@ export default function PingsExperience({ initialPings, currentUserId, currentAu
 
   useEffect(() => {
     setPings(initialPings || []);
-    setActiveId(initialPings?.[0]?.id || null);
-  }, [initialPings]);
+    setActiveId(selectedPingId && initialPings?.some(ping => ping.id === selectedPingId) ? selectedPingId : (initialPings?.[0]?.id || null));
+  }, [initialPings, selectedPingId]);
 
   useEffect(() => {
     if (!file) { setPreview(""); return; }
@@ -48,6 +48,18 @@ export default function PingsExperience({ initialPings, currentUserId, currentAu
     setPreview(url);
     return () => URL.revokeObjectURL(url);
   }, [file]);
+
+  useEffect(() => {
+    if (!selectedPingId || !pings.length || !viewerRef.current) return;
+    const frame = requestAnimationFrame(() => {
+      const target = viewerRef.current?.querySelector(`[data-ping-id="${CSS.escape(selectedPingId)}"]`);
+      if (target && viewerRef.current) {
+        setActiveId(selectedPingId);
+        viewerRef.current.scrollTo({ top: target.offsetTop, behavior: "auto" });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selectedPingId, pings]);
 
   useEffect(() => {
     const root = viewerRef.current;

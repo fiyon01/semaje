@@ -10,7 +10,7 @@ const steps=[
  {eyebrow:"CHAPTER 02 · YOUR WORLD",title:"What should we call you?",copy:"Give your story a name. Add a little about yourself — just enough for people to get a feel for you.",kind:"identity"},
  {eyebrow:"CHAPTER 03 · THE THINGS YOU LOVE",title:"What makes you, you?",copy:"Pick the things that catch your curiosity. This helps us bring the right ideas, people and communities your way.",kind:"interests"},
  {eyebrow:"CHAPTER 04 · WHAT'S NEXT",title:"What are you hoping to become?",copy:"Big dreams, small steps, a new skill — every direction is a good place to begin.",kind:"goals"},
- {eyebrow:"CHAPTER 05 · YOUR NEXT CHAPTER",title:"Your story is only getting started.",copy:"Add a few skills or things you&apos;d love to learn. You can always come back and add more.",kind:"skills"}
+ {eyebrow:"CHAPTER 05 · YOUR NEXT CHAPTER",title:"Your story is only getting started.",copy:"Add a few skills or things you'd love to learn. You can always come back and add more.",kind:"skills"}
 ];
 const avatars=[["sol","Sol","#7457e8","#eee9ff"],["nia","Nia","#d7f36b","#f1f4dd"],["zuri","Zuri","#e9a78d","#ffebe3"],["imani","Imani","#91a9db","#e8efff"],["kito","Kito","#e4b95d","#f7f0d9"],["amara","Amara","#6ca58b","#e5f2eb"],["taji","Taji","#cf8ba9","#f7e9f0"],["ayo","Ayo","#6b83c8","#e9edff"]];
 const topics=["Technology","Business","Art & design","Music","Sports","Science","Travel","Reading","Wellness","Entrepreneurship","Gaming","Food","Photography","Fashion","Community","Education","Nature","Film"];

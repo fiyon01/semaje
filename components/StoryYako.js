@@ -31,12 +31,13 @@ export default function StoryYako({user,profile,privateProfile}){
   if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){setError("Use 3–24 letters, numbers or underscores for your username.");setBusy(false);setStep(2);return}
   const {error:pError}=await supabase.from("profiles").update({full_name:data.full_name.trim(),username:username||null,bio:data.bio.trim(),avatar_url:data.avatar_url||null,avatar_preset:data.avatar_url?null:data.avatar_preset}).eq("id",user.id);
   if(pError){setError(pError.code==="23505"?"That username is already taken. Try another.":pError.message);setBusy(false);setStep(2);return}
-  const {error:gError}=await supabase.from("profile_private").upsert({user_id:user.id,interests:data.interests,goals:data.goals.trim(),skills:data.skills,aspirations:data.aspirations.trim()},{onConflict:"user_id"});
+  const {error:gError}=await supabase.from("profile_private").upsert({user_id:user.id,interests:data.interests,goals:data.goals.trim(),skills:data.skills,aspirations:data.aspirations.trim(),onboarding_completed:true},{onConflict:"user_id"});
   if(gError){setError(gError.message);setBusy(false);return}
   router.push("/app");router.refresh();
  }
+ async function skip(){setBusy(true);setError("");const supabase=createClient();const {error:skipError}=await supabase.from("profile_private").upsert({user_id:user.id,onboarding_completed:true},{onConflict:"user_id"});if(skipError){setError(skipError.message);setBusy(false);return}router.push("/app");router.refresh()}
  const progress=Math.round((step/(steps.length-1))*100);
- return <main className="story-yako"><header className="story-header"><Link href="/" className="brand"><span className="brand-mark">s<span>.</span></span><span>semaje</span></Link><span>STORY YAKO <i>✳</i></span><button onClick={()=>router.push("/app")} type="button">I'll do this later</button></header>
+ return <main className="story-yako"><header className="story-header"><Link href="/" className="brand"><span className="brand-mark">s<span>.</span></span><span>semaje</span></Link><span>STORY YAKO <i>✳</i></span><button onClick={skip} type="button" disabled={busy}>I'll do this later</button></header>
  <div className="story-progress"><i style={{width:progress+"%"}}/></div>
  <div className="story-shell"><aside className="story-side"><span className="eyebrow"><span className="eyebrow-dot"/> YOUR STORY BEGINS HERE</span><h1>Hakuna story<br/>kama <em>yako.</em></h1><p>There is no right way to be you. This is simply a place to start.</p><div className="story-chapters">{steps.slice(1).map((s,i)=><div key={s.kind} className={step===i+1?"active":step>i+1?"done":""}><span>{step>i+1?"✓":String(i+1).padStart(2,"0")}</span>{s.eyebrow.split(" · ")[1]}</div>)}</div><small>TAKE YOUR TIME. YOU CAN ALWAYS COME BACK.</small></aside>
  <section className="story-card"><div className="story-card-top"><span>{current.eyebrow}</span><b>{step===0?"A NEW BEGINNING":`0${step} / 05`}</b></div><h2>{current.title}</h2><p className="story-copy">{current.copy}</p>

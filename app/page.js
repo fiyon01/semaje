@@ -32,7 +32,7 @@ function Brand({ light = false }) {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const links = [["Explore", "#explore"], ["How it works", "#how"], ["Why Semaje", "#why"]];
+  const links = [["Explore", "#explore"], ["How it works", "#how"], ["Modules", "#modules"], ["Why Semaje", "#why"]];
   return (
     <header className="site-header">
       <div className="nav-shell">
@@ -105,6 +105,75 @@ function HowItWorks() {
   </div></section>;
 }
 
+
+const moduleGuides = [
+  { id: "connect", number: "01", label: "CONNECT", title: "Find people who get you.", intro: "Discover communities around your interests, follow people, join conversations and turn a passing hello into a real connection.", steps: ["Choose interests that feel like you", "Explore people, posts and communities", "Follow, join in and start conversations"], icon: Users, tone: "connect" },
+  { id: "rooms", number: "02", label: "LIVE ROOMS", title: "Step into the room. Be part of it.", intro: "Join a live room for a class, discussion, workshop or open conversation. Talk, share ideas, collaborate and take part.", steps: ["Browse live rooms or open an invite", "Join with audio, video or chat", "Raise your hand, share and collaborate"], icon: Video, tone: "rooms" },
+  { id: "courses", number: "03", label: "CREATE COURSES", title: "Turn what you know into a learning experience.", intro: "Creators and educators build structured courses, add lessons and resources, choose free or paid access and invite learners to enrol.", steps: ["Create a course and describe the outcome", "Add modules, video lessons and resources", "Publish free or paid and track learners"], icon: BookOpen, tone: "courses" },
+  { id: "meetings", number: "04", label: "ONLINE MEETINGS", title: "Bring everyone together, without the fuss.", intro: "Start an instant meeting or schedule one for later. Share a link, welcome participants and use the tools you need to get things done.", steps: ["Start now or schedule a meeting", "Share a link or room invitation", "Meet, present, chat and wrap up"], icon: AudioLines, tone: "meetings" },
+  { id: "marketplace", number: "05", label: "STORES & MARKETPLACE", title: "Discover it. Buy it. Get it delivered.", intro: "Sellers open digital storefronts and list products. Shoppers discover items across the marketplace, pay securely and follow the order through delivery.", steps: ["Discover a store or search the marketplace", "Choose a product and review its details", "Pay, track the order and receive delivery"], icon: Store, tone: "marketplace" },
+];
+
+function ModuleWalkthrough() {
+  return <section className="module-section section-pad" id="modules">
+    <div className="container">
+      <SectionIntro kicker="SEE HOW EACH PART WORKS" title={<>Not just features.<br /><em>Here's how you use them.</em></>} text="Every part of Semaje has a simple journey. Start with what you came for, then move naturally into everything else." />
+      <div className="module-guide-list">
+        {moduleGuides.map((item, index) => {
+          const Icon = item.icon;
+          return <motion.article className={`module-guide module-${item.tone}`} key={item.id} variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .12 }}>
+            <div className="module-copy">
+              <div className="module-kicker"><span>{item.number}</span><i />{item.label}</div>
+              <h3>{item.title}</h3><p>{item.intro}</p>
+              <ol className="module-steps">{item.steps.map((step, i) => <li key={step}><span>{i + 1}</span>{step}</li>)}</ol>
+              <a className="module-link" href="/signup">Explore this on Semaje <ArrowUpRight size={16}/></a>
+            </div>
+            <div className="module-visual" aria-label={`${item.label} product preview`}>
+              {item.id === "connect" && <div className="connect-demo">
+                <div className="demo-topline"><span>DISCOVER YOUR PEOPLE</span><span className="demo-live-dot">● FOR YOU</span></div>
+                <div className="connect-search">⌕ <span>Photography, design, running...</span></div>
+                <div className="community-tile community-violet"><div className="community-art">✳</div><div><b>Creative minds</b><small>Design · Ideas · Inspiration</small></div><span>JOIN +</span></div>
+                <div className="community-tile community-green"><div className="community-art">◉</div><div><b>Weekend explorers</b><small>Outdoors · Travel · People</small></div><span>JOIN +</span></div>
+                <div className="connect-post"><div className="demo-avatar">JM</div><div><b>James Mwangi</b><small>Shared in Creative minds</small><p>What are you working on this week?</p><span>♡ 24&nbsp;&nbsp; ◯ 8 comments&nbsp;&nbsp; ↗ Share</span></div></div>
+              </div>}
+              {item.id === "rooms" && <div className="room-demo">
+                <div className="demo-topline"><span>LIVE NOW</span><span className="demo-live-dot">● 18 IN ROOM</span></div>
+                <div className="room-stage"><div className="room-person person-one">A<span>HOST</span></div><div className="room-person person-two">N</div><div className="room-stage-note"><small>THE OPEN CREATIVE ROOM</small><b>Ideas are better<br/>when shared.</b></div></div>
+                <div className="room-chat"><span className="chat-bubble">Amina: Love this perspective!</span><span className="chat-bubble chat-reply">You: Let's build on it ✨</span></div>
+                <div className="room-controls"><span>◉ Mic</span><span>▣ Camera</span><span>▤ Share</span><span className="room-leave">Leave room</span></div>
+              </div>}
+              {item.id === "courses" && <div className="course-demo">
+                <div className="demo-topline"><span>COURSE BUILDER</span><span className="draft-pill">DRAFT</span></div>
+                <div className="course-cover"><span>CREATOR CLASS</span><b>Build a brand<br/><em>that feels like you.</em></b><small>By Wanjiku N.</small></div>
+                <div className="course-meta"><div><b>Course content</b><small>4 modules · 12 lessons</small></div><span className="course-price">KSh 1,500</span></div>
+                <div className="lesson-row"><span>01</span><div><b>Start with your why</b><small>Video · 08:24</small></div><span>✓</span></div>
+                <div className="lesson-row"><span>02</span><div><b>Know your audience</b><small>Reading · 5 min</small></div><span>↗</span></div>
+                <div className="course-publish">Publish course <ArrowUpRight size={14}/></div>
+              </div>}
+              {item.id === "meetings" && <div className="meeting-demo">
+                <div className="demo-topline"><span>YOUR MEETING SPACE</span><span className="demo-live-dot">● READY</span></div>
+                <div className="meeting-title"><small>TEAM CATCH-UP · TODAY</small><b>Let's make progress.</b><span>Invite people with one simple link.</span></div>
+                <div className="meeting-people"><div className="meeting-person mp-one">GK</div><div className="meeting-person mp-two">AM</div><div className="meeting-person mp-three">JN</div><div className="meeting-person mp-four">+4</div></div>
+                <div className="meeting-link">semaje.com/meet/team-catchup <span>▢</span></div>
+                <div className="meeting-tools"><span>◉ Audio</span><span>▣ Video</span><span>▤ Share screen</span><span>☰ Chat</span></div>
+              </div>}
+              {item.id === "marketplace" && <div className="shop-demo">
+                <div className="shop-top"><b>semaje <span>marketplace</span></b><span>⌕ &nbsp;♡ &nbsp;▢</span></div>
+                <div className="shop-heading"><small>GOOD FINDS, GREAT PEOPLE</small><b>Something caught<br/>your eye?</b></div>
+                <div className="product-row">
+                  <div className="product-card product-one"><div className="product-art art-headphones"><span>♫</span></div><b>Studio headphones</b><small>KSh 3,200</small><span className="product-action">View item ↗</span></div>
+                  <div className="product-card product-two"><div className="product-art art-bag"><span>◒</span></div><b>Everyday tote</b><small>KSh 950</small><span className="product-action">View item ↗</span></div>
+                </div>
+                <div className="checkout-flow"><div className="checkout-node"><span>01</span><b>Discover</b><small>Find a store</small></div><i>→</i><div className="checkout-node"><span>02</span><b>Choose</b><small>Pick a product</small></div><i>→</i><div className="checkout-node"><span>03</span><b>Pay</b><small>Checkout</small></div><i>→</i><div className="checkout-node"><span>04</span><b>Receive</b><small>Track delivery</small></div></div>
+              </div>}
+            </div>
+          </motion.article>;
+        })}
+      </div>
+    </div>
+  </section>;
+}
+
 function JoinSection() {
   return <section className="join-section" id="join"><div className="join-pattern" /><div className="container join-inner">
     <div><span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> YOUR WORLD IS WAITING</span><h2>So, what do<br />you <em>say?</em></h2><p>Bring your curiosity. Bring your ideas. Bring your people. There's room for all of it here.</p></div>
@@ -124,7 +193,7 @@ export default function HomePage() {
         <motion.div className="hero-proof" variants={rise}><div className="proof-avatars"><span>K</span><span>N</span><span>T</span><span>+</span></div><p><b>One space. Many ways to belong.</b><br />Built for everything you're becoming.</p></motion.div>
       </motion.div>
       <motion.div className="hero-art" initial={{ opacity: 0, scale: .94, x: 20 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: .9, delay: .2 }}><HeroVisual /></motion.div>
-    </div><a href="#explore" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a></section>
+    </div><a href="#modules" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a></section>
 
     <section className="ticker" aria-label="What you can do on Semaje"><div className="ticker-track">{Array.from({ length: 2 }).map((_, i) => <div className="ticker-group" key={i}><span>CONNECT</span><b>✳</b><span>LEARN</span><b>✳</b><span>CREATE</span><b>✳</b><span>DISCOVER</span><b>✳</b><span>TRADE</span><b>✳</b><span>GROW</span><b>✳</b></div>)}</div></section>
 
@@ -132,7 +201,7 @@ export default function HomePage() {
 
     <section className="feature-band" id="why"><div className="container feature-grid"><div className="feature-art"><div className="feature-circle circle-back" /><div className="feature-circle circle-front"><span>✳</span><b>MAKE<br />ROOM<br />FOR MORE.</b></div><div className="feature-chip chip-one"><Users size={16} /> Your people</div><div className="feature-chip chip-two"><BookOpen size={16} /> Your next skill</div><div className="feature-chip chip-three"><Store size={16} /> Your next move</div></div><div className="feature-copy"><SectionIntro kicker="WHY SEMAJE" title={<>Because your life<br />isn't <em>one-dimensional.</em></>} text="Right now, your conversations live in one place. Your classes in another. Your ideas, your business, your communities — scattered everywhere. Semaje brings those parts closer, so moving from one good thing to the next feels natural." /><div className="feature-points"><div><span><Check size={15} /></span> Less app-hopping, more doing</div><div><span><Check size={15} /></span> One home for different interests</div><div><span><Check size={15} /></span> Opportunities to learn, share and earn</div></div></div></div></section>
 
-    <HowItWorks />
+    <ModuleWalkthrough />\n\n    <HowItWorks />
 
     <section className="classroom-section section-pad"><div className="container classroom-grid"><div className="classroom-copy"><SectionIntro kicker="LEARNING, WITH THE ROOM ALIVE" title={<>Not another<br /><em>boring online class.</em></>} text="Imagine a classroom where people can talk, write on the same board, solve challenges, split into teams and actually take part. That's the direction we're building towards." /><a href="#join" className="text-link">Be part of what we're building <ArrowUpRight size={17} /></a></div><div className="classroom-preview"><div className="class-top"><div><span className="class-live"><i /> LIVE CLASSROOM</span><h3>Creative minds, together.</h3></div><span className="class-attendees"><Users size={15} /> 24 here</span></div><div className="class-stage"><div className="stage-avatar">A<span>●</span></div><div className="stage-copy"><span>YOUR TEACHER IS SHARING</span><b>Ideas become<br /><em>real things.</em></b><div className="stage-underline" /></div><div className="stage-spark">✳</div></div><div className="class-tools"><span><Mic2 size={16} /> Audio</span><span><MessageCircle size={16} /> Chat</span><span><BookOpen size={16} /> Board</span><span><Zap size={16} /> Quiz</span><span><Users size={16} /> Teams</span></div><div className="class-footer"><span><span className="online-dot" /> Everyone can participate</span><span>BUILT TOGETHER <Sparkles size={13} /></span></div></div></div></section>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { House, Compass, Users, Clapperboard, UserRound, ArrowUpRight, Search, Sparkles, Plus, MessageCircle, Bookmark, GraduationCap } from "lucide-react";
+import { House, Compass, Users, Clapperboard, UserRound, ArrowUpRight, Search, Sparkles, Plus, GraduationCap } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import SemaFeed from "@/components/SemaFeed";
 import PingsRail from "@/components/PingsRail";
@@ -50,7 +50,6 @@ export default function HomeExperience({
           <div className="sh-redesign-location"><span>SEMAJE</span><i>/</i> HOME</div>
           <div className="sh-top-actions">
             <Link href="/app/discover" className="sh-search-link"><Search size={15}/><span>Explore</span><kbd>↗</kbd></Link>
-            <Link href="/app/profile" className="sh-top-avatar">{avatar ? <img src={avatar} alt=""/> : initials}</Link>
           </div>
         </header>
 
@@ -61,7 +60,6 @@ export default function HomeExperience({
               <h1>What’s happening<span>?</span></h1>
               <p>A place to share what you’re thinking, discover what others are saying and find people worth knowing.</p>
             </div>
-            <Link href="/app/profile" className="sh-redesign-profile-link"><span className="sh-redesign-profile-avatar">{avatar ? <img src={avatar} alt=""/> : initials}</span><span><b>{firstName}</b><small>View your profile</small></span><ArrowUpRight size={15}/></Link>
           </section>
 
           <div className="sh-redesign-section-rule"><span>01</span><b>WATCH · READ · SHARE</b><i/></div>

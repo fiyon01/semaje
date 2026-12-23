@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-function initials(name="S") { return name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase(); }
+function initials(name="S") { return name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase(); }
 export default function ConnectDirectory({ members=[], myInterests=[] }) {
   const [query,setQuery]=useState("");
   const [interest,setInterest]=useState("All");

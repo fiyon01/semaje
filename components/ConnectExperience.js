@@ -19,11 +19,11 @@ function PersonCard({ person, following, busy, onToggle }) {
   return (
     <article className="connect-person-card">
       <div className="connect-person-top">
-        <div className="connect-avatar">
+        <Link href={"/app/members/"+encodeURIComponent(person.username||person.id)} className="connect-person-avatar-link"><div className="connect-avatar">
           {person.avatar_url ? <img src={person.avatar_url} alt="" /> : <span>{initials(person)}</span>}
-        </div>
+        </div></Link>
         <div className="connect-person-identity">
-          <h3>{person.full_name || person.username || "SEMAJE member"}</h3>
+          <Link href={"/app/members/"+encodeURIComponent(person.username||person.id)}><h3>{person.full_name || person.username || "SEMAJE member"}</h3></Link>
           <span>@{person.username || "member"}</span>
         </div>
         <span className="connect-person-spark" aria-hidden="true">✳</span>

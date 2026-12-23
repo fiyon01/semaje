@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import PeopleSuggestions from "@/components/PeopleSuggestions";
 import { MessageCircle, Sparkles, Bookmark, ImagePlus, X, Send, CircleHelp, Lightbulb, TrendingUp, LoaderCircle, ArrowUpRight } from "lucide-react";
 
 const FORMATS = [
@@ -28,7 +30,7 @@ function Avatar({author}) {
   return <span className="sf-avatar">{author?.avatar_url ? <img src={author.avatar_url} alt=""/> : name.slice(0,1).toUpperCase()}</span>;
 }
 
-export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable }) {
+export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [posts,setPosts] = useState(initialPosts || []);
@@ -54,6 +56,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
   useEffect(() => { setPosts(initialPosts || []); },[initialPosts]);
 
   const visiblePosts = posts.filter(post => filter === "all" || post.kind === filter);
+  const peopleSuggestions = <PeopleSuggestions people={suggestedPeople} currentUserId={currentUserId} connectionAvailable={connectionAvailable}/>;
 
   async function publish(event) {
     event.preventDefault();
@@ -138,7 +141,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
   if (feedUnavailable) return <section className="sh-feed-area"><div className="sf-setup"><Sparkles/><h3>Your Sema space is almost ready.</h3><p>The feed database setup has not been completed yet. Run the Sema Feed SQL migration in your Supabase project to switch publishing on.</p></div></section>;
 
   return <section className="sh-feed-area sf-area">
-    <div className="sh-feed-heading"><div><span className="sh-overline">A DIFFERENT KIND OF SOCIAL SPACE</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark"><i/> REAL PEOPLE. REAL SEMAS.</span></div>
+    <div className="sh-feed-heading"><div><span className="sh-overline">THE SEMAS PEOPLE ARE SHARING</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark">SHARE · RESPOND · KEEP</span></div>
     <form className="sf-composer" onSubmit={publish}>
       <div className="sf-composer-top"><Avatar author={currentAuthor}/><div><b>What’s on your mind?</b><span>Make it a sema. Give the room something to respond to.</span></div><span className="sf-composer-mark">S<span>.</span></span></div>
       <div className="sf-format-grid">
@@ -154,11 +157,11 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
     <div className="sf-filters" role="tablist" aria-label="Filter semas">
       {FILTERS.map(item=><button key={item.id} type="button" role="tab" aria-selected={filter===item.id} className={filter===item.id?"active":""} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
     </div>
-    {visiblePosts.length ? <div className="sf-post-list">{visiblePosts.map(post=>{
+    {visiblePosts.length ? <div className="sf-post-list">{visiblePosts.map((post,index)=>{
       const info=kindInfo[post.kind]||kindInfo.thought;
       const Icon=info.icon;
-      return <article className={"sf-post sf-post-"+post.kind} key={post.id}>
-        <div className="sf-post-top"><Avatar author={post.author}/><div className="sf-author"><b>{post.author?.full_name||"SEMAJE member"}</b><span>{post.author?.username?"@"+post.author.username+" · ":""}{timeLabel(post.created_at)}</span></div><span className={"sf-kind "+info.color}><Icon size={12}/>{info.label}</span></div>
+      return <Fragment key={post.id}><article className={"sf-post sf-post-"+post.kind}>
+        <div className="sf-post-top"><Link href={"/app/members/"+encodeURIComponent(post.author?.username||post.author?.id||"")} className="sf-post-person"><Avatar author={post.author}/></Link><div className="sf-author"><Link href={"/app/members/"+encodeURIComponent(post.author?.username||post.author?.id||"")}>{post.author?.full_name||"SEMAJE member"}</Link><span>{post.author?.username?"@"+post.author.username+" · ":""}{timeLabel(post.created_at)}</span></div><span className={"sf-kind "+info.color}><Icon size={12}/>{info.label}</span></div>
         <p className="sf-post-body">{post.body}</p>
         {post.media_url&&<img className="sf-post-image" src={post.media_url} alt={post.media_alt||"Photo shared on SEMAJE"}/>}
         <div className="sf-post-actions">
@@ -170,7 +173,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
           {(replies[post.id]||[]).map(reply=><div className="sf-reply" key={reply.id}><Avatar author={reply.author}/><div><b>{reply.author?.full_name||"Member"}</b><p>{reply.body}</p><small>{timeLabel(reply.created_at)}</small></div></div>)}
           <form className="sf-reply-form" onSubmit={event=>{event.preventDefault();sendReply(post);}}><input value={replyDrafts[post.id]||""} maxLength={700} onChange={event=>setReplyDrafts(current=>({...current,[post.id]:event.target.value}))} placeholder="Add something thoughtful…"/><button type="submit" disabled={replyBusy[post.id]||!(replyDrafts[post.id]||"").trim()} aria-label="Send reply"><Send size={15}/></button></form>
         </div>}
-      </article>;
-    })}</div> : <div className="sf-empty"><div className="sf-empty-glyph">S<span>.</span></div><h3>{filter==="all"?"The room is quiet. Start the first sema.": "No "+FILTERS.find(item=>item.id===filter)?.label.toLowerCase()+" yet."}</h3><p>{filter==="all"?"Your thought could be the first thread someone joins. Ask a question, share a lesson or celebrate a small win.":"Try another stream, or be the first to add one."}</p><button type="button" onClick={()=>{setFilter("all");document.querySelector(".sf-composer")?.scrollIntoView({behavior:"smooth",block:"center"});}}>Start the conversation <ArrowUpRight size={15}/></button></div>}
+      </article>{index===3?peopleSuggestions:null}</Fragment>;
+    })}{visiblePosts.length<4?peopleSuggestions:null}</div> : <div className="sf-empty"><div className="sf-empty-glyph">S<span>.</span></div><h3>{filter==="all"?"The room is quiet. Start the first sema.": "No "+FILTERS.find(item=>item.id===filter)?.label.toLowerCase()+" yet."}</h3><p>{filter==="all"?"Your thought could be the first thread someone joins. Ask a question, share a lesson or celebrate a small win.":"Try another stream, or be the first to add one."}</p><button type="button" onClick={()=>{setFilter("all");document.querySelector(".sf-composer")?.scrollIntoView({behavior:"smooth",block:"center"});}}>Start the conversation <ArrowUpRight size={15}/></button></div>}
   </section>;
 }

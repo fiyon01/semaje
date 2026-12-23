@@ -24,5 +24,5 @@ export default async function MemberProfilePage({params}) {
     supabase.from("semaje_follows").select("following_id").eq("follower_id",user.id).eq("following_id",person.id).maybeSingle()
   ]);
   const followsAvailable=!(followersError||followingError||myFollowError);
-  return <MemberProfileExperience person={person} currentUserId={user.id} isSelf={user.id===person.id} isFollowing={Boolean(myFollow)} followers={followers||0} following={following||0} posts={posts||[]} pings={pings||[]} cards={cards||[]} followsAvailable={!followError}/>;
+  return <MemberProfileExperience person={person} currentUserId={user.id} isSelf={user.id===person.id} isFollowing={Boolean(myFollow)} followers={followers||0} following={following||0} posts={posts||[]} pings={pings||[]} cards={cards||[]} followsAvailable={followsAvailable}/>;
 }

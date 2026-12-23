@@ -90,7 +90,7 @@ export default async function AppHomePage() {
   const followingIds = (followRows || []).map(row => row.following_id);
   const excludedIds = [user.id, ...followingIds];
   let suggestedPeople = [];
-  let suggestionsError = Boolean(followError);
+  let suggestionsError = false;
 
   // Prefer second-degree connections: members followed by people this user already follows.
   if (followingIds.length && !followError) {
@@ -124,7 +124,7 @@ export default async function AppHomePage() {
   }
 
   // New members keep discovery alive for people who are just starting their circle.
-  if (suggestedPeople.length < 4 && !followError) {
+  if (suggestedPeople.length < 4) {
     const omitIds = [...excludedIds, ...suggestedPeople.map(person => person.id)];
     const { data: recentProfiles, error: recentError } = await supabase
       .from("profiles")

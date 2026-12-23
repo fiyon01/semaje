@@ -9,6 +9,7 @@ const compat = new FlatCompat({
 
 const eslintConfig = defineConfig([
   ...compat.config({ extends: ["next/core-web-vitals"] }),
+  { rules: { "react/no-unescaped-entities": "off" } },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
 

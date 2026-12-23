@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BookOpen, BriefcaseBusiness,
-  Check, ChevronDown, CirclePlay, Compass, GraduationCap, Menu, MessageCircle,
-  Mic2, Play, Radio, Sparkles, Store, Users, Video, X, Zap
+  ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BookOpen, Check, Compass,
+  GraduationCap, Menu, MessageCircle, Mic2, Play, Sparkles, Store, Users, Video, X, Zap
 } from "lucide-react";
 
 const rise = {

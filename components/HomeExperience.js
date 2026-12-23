@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store, Clapperboard } from "lucide-react";
+import { House, Compass, UserRound, Sparkles, ArrowUpRight, Search, Users, GraduationCap, Radio, Store, Clapperboard } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import SemaFeed from "@/components/SemaFeed";
+import PingsRail from "@/components/PingsRail";
 
 const soonItems = [
   { label: "Connect", icon: Users },
@@ -12,7 +13,7 @@ const soonItems = [
   { label: "Marketplace", icon: Store },
 ];
 
-export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, currentUserId }) {
+export default function HomeExperience({ profile, firstName, interests, initialPosts, feedUnavailable, initialPings, pingsUnavailable, currentUserId }) {
   const avatar = profile?.avatar_url;
   const initials = firstName?.slice(0, 1)?.toUpperCase() || "S";
 
@@ -61,22 +62,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
             <Link href="/app/discover" className="sh-discover-pill">Find your next spark <ArrowUpRight size={16}/></Link>
           </section>
 
-          <section className="sh-pings">
-            <div className="sh-section-title">
-              <div><span className="sh-overline">QUICK MOMENTS · BIG PERSONALITY</span><h2>Pings <span>✳</span></h2></div>
-              <Link href="/app/pings" className="sh-coming-label">WATCH PINGS <ArrowUpRight size={14}/></Link>
-            </div>
-            <div className="sh-ping-preview">
-              <div className="sh-ping-art" aria-hidden="true">
-                <div className="sh-ping-orbit sh-orbit-one"/><div className="sh-ping-orbit sh-orbit-two"/>
-                <div className="sh-ping-play"><Play size={20} fill="currentColor"/></div>
-                <span className="sh-ping-sticker sticker-a">15–60 SEC</span><span className="sh-ping-sticker sticker-b">YOUR MOMENT</span>
-                <span className="sh-ping-star">✳</span>
-              </div>
-              <div className="sh-ping-copy"><span className="sh-ping-kicker"><span/> SHORT VIDEO. REAL PEOPLE.</span><h3>Little moments.<br/><em>Big energy.</em></h3><p>Pings bring quick ideas, mini lessons, behind-the-scenes moments and stories from people across SEMAJE.</p><div className="sh-ping-tags"><span>Show something</span><span>Teach a little</span><span>Make us smile</span></div><Link href="/app/pings" className="sh-ping-open">Enter Pings <ArrowUpRight size={15}/></Link></div>
-              <div className="sh-ping-number">01 <i/> THE NEXT WAVE</div>
-            </div>
-          </section>
+          <PingsRail initialPings={initialPings || []} unavailable={pingsUnavailable} currentAuthor={profile} />
 
           <SemaFeed initialPosts={initialPosts} currentUserId={currentUserId} currentAuthor={profile} feedUnavailable={feedUnavailable}/>
 

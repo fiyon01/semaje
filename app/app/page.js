@@ -45,6 +45,26 @@ export default async function AppHomePage() {
     }));
   }
 
+  const { data: pingRows, error: pingsError } = await supabase
+    .from("semaje_pings")
+    .select("id,author_id,caption,video_url,created_at")
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  let initialPings = [];
+  if (!pingsError && pingRows?.length) {
+    const pingAuthorIds = [...new Set(pingRows.map(row => row.author_id))];
+    const { data: pingPeople } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,avatar_url")
+      .in("id", pingAuthorIds);
+    const pingPeopleById = Object.fromEntries((pingPeople || []).map(person => [person.id, person]));
+    initialPings = pingRows.map(row => ({
+      ...row,
+      author: pingPeopleById[row.author_id] || {},
+    }));
+  }
+
   const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
   const firstName = fullName.trim().split(/\s+/)[0] || "there";
 
@@ -55,6 +75,8 @@ export default async function AppHomePage() {
       interests={growth.interests || []}
       initialPosts={initialPosts}
       feedUnavailable={Boolean(feedError)}
+      initialPings={initialPings}
+      pingsUnavailable={Boolean(pingsError)}
       currentUserId={user.id}
     />
   );

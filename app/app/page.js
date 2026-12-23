@@ -97,6 +97,7 @@ export default async function AppHomePage() {
       initialSemaCards={initialSemaCards}
       cardsUnavailable={Boolean(cardsError)}
       currentUserId={user.id}
+      suggestedPeople={suggestionsError?[]:(suggestedPeople||[])}
     />
   );
 }

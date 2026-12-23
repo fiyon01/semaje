@@ -75,24 +75,34 @@ async function trimVideoFile(file, start, end, onProgress) {
     recorder.stop();
     const blob = await finished;
     if (!blob.size) throw new Error("The trimmed clip was empty. Please adjust the trim points and try again.");
-    return new File([blob], file.name.replace(/\\.[^.]+$/, "") + "-trimmed.webm", { type: "video/webm", lastModified: Date.now() });
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + "-trimmed.webm", { type: "video/webm", lastModified: Date.now() });
   } finally {
     video.pause();
     video.src = "";
     URL.revokeObjectURL(sourceUrl);
   }
 }
-\nexport default function PingsExperience({ initialPings, initialSemaCards = [], currentUserId, currentAuthor, feedUnavailable, cardsUnavailable, selectedPingId, selectedCardId, startWithComposer, startWithCardComposer }) {
+
+export default function PingsExperience({ initialPings, initialSemaCards = [], currentUserId, currentAuthor, feedUnavailable, cardsUnavailable, selectedPingId, selectedCardId, startWithComposer, startWithCardComposer }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
-  const [pings, setPings] = useState(initialPings || []);\n  const [semaCards, setSemaCards] = useState(initialSemaCards || []);
+  const [pings, setPings] = useState(initialPings || []);
+  const [semaCards, setSemaCards] = useState(initialSemaCards || []);
   const [activeId, setActiveId] = useState(selectedPingId && initialPings?.some(ping => ping.id === selectedPingId) ? selectedPingId : (initialPings?.[0]?.id || null));
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
-  const [showComposer, setShowComposer] = useState(Boolean(startWithComposer || startWithCardComposer));\n  const [composerMode, setComposerMode] = useState(startWithCardComposer ? "card" : "video");
+  const [showComposer, setShowComposer] = useState(Boolean(startWithComposer || startWithCardComposer));
+  const [composerMode, setComposerMode] = useState(startWithCardComposer ? "card" : "video");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
-  const [caption, setCaption] = useState("");\n  const [videoDuration, setVideoDuration] = useState(0);\n  const [trimStart, setTrimStart] = useState(0);\n  const [trimEnd, setTrimEnd] = useState(60);\n  const [cardBody, setCardBody] = useState("");\n  const [cardTheme, setCardTheme] = useState("midnight");\n  const [cardFont, setCardFont] = useState("modern");\n  const [cardMotion, setCardMotion] = useState("float");
+  const [caption, setCaption] = useState("");
+  const [videoDuration, setVideoDuration] = useState(0);
+  const [trimStart, setTrimStart] = useState(0);
+  const [trimEnd, setTrimEnd] = useState(60);
+  const [cardBody, setCardBody] = useState("");
+  const [cardTheme, setCardTheme] = useState("midnight");
+  const [cardFont, setCardFont] = useState("modern");
+  const [cardMotion, setCardMotion] = useState("float");
   const [uploading, setUploading] = useState(false);
   const [notice, setNotice] = useState("");
   const [resonating, setResonating] = useState({});
@@ -100,7 +110,8 @@ async function trimVideoFile(file, start, end, onProgress) {
   const videoRefs = useRef(new Map());
 
   useEffect(() => {
-    setPings(initialPings || []);\n    setSemaCards(initialSemaCards || []);
+    setPings(initialPings || []);
+    setSemaCards(initialSemaCards || []);
     setActiveId(selectedPingId && initialPings?.some(ping => ping.id === selectedPingId) ? selectedPingId : (initialPings?.[0]?.id || null));
   }, [initialPings, initialSemaCards, selectedPingId]);
 
@@ -133,7 +144,8 @@ async function trimVideoFile(file, start, end, onProgress) {
     });
     return () => cancelAnimationFrame(frame);
   }, [selectedCardId, semaCards]);
-\n  useEffect(() => {
+
+  useEffect(() => {
     const root = viewerRef.current;
     if (!root) return;
     const observer = new IntersectionObserver(entries => {

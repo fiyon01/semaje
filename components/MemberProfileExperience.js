@@ -29,7 +29,7 @@ export default function MemberProfileExperience({person,currentUserId,isSelf,isF
         <div className="member-cover"><span>MAKE ROOM FOR WHAT&apos;S NEXT.</span><i>✳</i></div>
         <div className="member-identity">
           <div className="member-avatar">{person.avatar_url?<img src={person.avatar_url} alt=""/>:initials(person)}</div>
-          <div className="member-name"><h1>{person.full_name||person.username}</h1><span>@{person.username}</span></div>
+          <div className="member-name"><h1>{person.full_name||person.username}</h1><span>@{person.username||"member"}</span></div>
           {isSelf?<Link className="member-action" href="/app/profile">Edit your profile <ArrowUpRight size={14}/></Link>:<button className={"member-action "+(active?"following":"")} onClick={toggleFollow} disabled={busy||!followsAvailable}>{active?<><Check size={15}/> Following</>:<><UserPlus size={15}/> Follow</>}</button>}
         </div>
         {person.headline?<p className="member-headline">{person.headline}</p>:null}

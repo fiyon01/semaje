@@ -3,8 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const candidate = searchParams.get("next") || "/app";
-  const next = candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/app";
+  const candidate = searchParams.get("next") || "/app/onboarding";
+  const next = candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/app/onboarding";
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);

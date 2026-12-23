@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store } from "lucide-react";
+import { House, Compass, UserRound, Sparkles, Play, ArrowUpRight, Search, Users, GraduationCap, Radio, Store, Clapperboard } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import SemaFeed from "@/components/SemaFeed";
 
@@ -24,6 +24,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
         <nav className="sh-nav" aria-label="Main navigation">
           <Link href="/app" className="is-current"><House size={18} strokeWidth={2.2}/> <span>Home</span><i/></Link>
           <Link href="/app/discover"><Compass size={18}/> <span>Discover</span></Link>
+          <Link href="/app/pings"><Clapperboard size={18}/> <span>Pings</span></Link>
           <Link href="/app/profile"><UserRound size={18}/> <span>Your profile</span></Link>
         </nav>
         <div className="sh-nav-caption sh-nav-caption-spaced">MORE TO COME</div>
@@ -63,7 +64,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
           <section className="sh-pings">
             <div className="sh-section-title">
               <div><span className="sh-overline">QUICK MOMENTS · BIG PERSONALITY</span><h2>Pings <span>✳</span></h2></div>
-              <span className="sh-coming-label">A NEW WAY TO SHARE · COMING SOON</span>
+              <Link href="/app/pings" className="sh-coming-label">WATCH PINGS <ArrowUpRight size={14}/></Link>
             </div>
             <div className="sh-ping-preview">
               <div className="sh-ping-art" aria-hidden="true">
@@ -72,7 +73,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
                 <span className="sh-ping-sticker sticker-a">15–60 SEC</span><span className="sh-ping-sticker sticker-b">YOUR MOMENT</span>
                 <span className="sh-ping-star">✳</span>
               </div>
-              <div className="sh-ping-copy"><span className="sh-ping-kicker"><span/> SHORT VIDEO. REAL PEOPLE.</span><h3>Little moments.<br/><em>Big energy.</em></h3><p>Pings will bring quick ideas, mini lessons, behind-the-scenes moments and stories from people across SEMAJE.</p><div className="sh-ping-tags"><span>Show something</span><span>Teach a little</span><span>Make us smile</span></div></div>
+              <div className="sh-ping-copy"><span className="sh-ping-kicker"><span/> SHORT VIDEO. REAL PEOPLE.</span><h3>Little moments.<br/><em>Big energy.</em></h3><p>Pings will bring quick ideas, mini lessons, behind-the-scenes moments and stories from people across SEMAJE.</p><div className="sh-ping-tags"><span>Show something</span><span>Teach a little</span><span>Make us smile</span></div><Link href="/app/pings" className="sh-ping-open">Enter Pings <ArrowUpRight size={15}/></Link></div>
               <div className="sh-ping-number">01 <i/> THE NEXT WAVE</div>
             </div>
           </section>
@@ -103,6 +104,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
       <nav className="sh-mobile-nav" aria-label="Mobile navigation">
         <Link href="/app" className="active"><House size={19}/><span>Home</span></Link>
         <Link href="/app/discover"><Compass size={19}/><span>Discover</span></Link>
+        <Link href="/app/pings"><Clapperboard size={19}/><span>Pings</span></Link>
         <Link href="/app/profile"><UserRound size={19}/><span>Profile</span></Link>
       </nav>
     </main>

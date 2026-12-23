@@ -40,12 +40,12 @@ function Navbar() {
         <Brand />
         <nav className={`nav-links ${open ? "nav-open" : ""}`} aria-label="Main navigation">
           {links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-          <a className="mobile-auth" href="#join" onClick={() => setOpen(false)}>Log in <ArrowUpRight size={15} /></a>
-          <a className="mobile-cta" href="#join" onClick={() => setOpen(false)}>Get started <ArrowRight size={16} /></a>
+          <a className="mobile-auth" href="/login" onClick={() => setOpen(false)}>Log in <ArrowUpRight size={15} /></a>
+          <a className="mobile-cta" href="/signup" onClick={() => setOpen(false)}>Get started <ArrowRight size={16} /></a>
         </nav>
         <div className="nav-actions">
-          <a className="login-link" href="#join">Log in</a>
-          <a className="button button-dark nav-cta" href="#join">Join Semaje <ArrowUpRight size={16} /></a>
+          <a className="login-link" href="/login">Log in</a>
+          <a className="button button-dark nav-cta" href="/signup">Join Semaje <ArrowUpRight size={16} /></a>
         </div>
         <button className="menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -109,7 +109,7 @@ function HowItWorks() {
 function JoinSection() {
   return <section className="join-section" id="join"><div className="join-pattern" /><div className="container join-inner">
     <div><span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> YOUR WORLD IS WAITING</span><h2>So, what do<br />you <em>say?</em></h2><p>Bring your curiosity. Bring your ideas. Bring your people. There's room for all of it here.</p></div>
-    <div className="join-actions"><a className="button button-lime button-large" href="mailto:hello@semaje.com?subject=I%20want%20to%20join%20SEMAJE">Get early access <ArrowUpRight size={19} /></a><span>No pressure. Just possibilities.</span></div>
+    <div className="join-actions"><a className="button button-lime button-large" href="/signup">Create your account <ArrowUpRight size={19} /></a><span>No pressure. Just possibilities.</span></div>
     <div className="join-scribble">semaje<span>✳</span></div>
   </div></section>;
 }
@@ -121,7 +121,7 @@ export default function HomePage() {
         <motion.div className="hero-kicker" variants={rise}><span className="hero-kicker-icon">✳</span> A NEW WAY TO DO YOUR THING <span className="kicker-line" /></motion.div>
         <motion.h1 variants={rise}>Life has more<br />than <span>one</span> side.<br /><em>So should</em> your<br />internet.</motion.h1>
         <motion.p className="hero-description" variants={rise}>Meet the place to connect, learn, create, share and make things happen. All your worlds, finally in one.</motion.p>
-        <motion.div className="hero-actions" variants={rise}><a href="#join" className="button button-dark button-large">Find your place <ArrowUpRight size={18} /></a><a href="#explore" className="watch-link"><span><Play size={13} fill="currentColor" /></span> Explore the possibilities</a></motion.div>
+        <motion.div className="hero-actions" variants={rise}><a href="/signup" className="button button-dark button-large">Find your place <ArrowUpRight size={18} /></a><a href="#explore" className="watch-link"><span><Play size={13} fill="currentColor" /></span> Explore the possibilities</a></motion.div>
         <motion.div className="hero-proof" variants={rise}><div className="proof-avatars"><span>K</span><span>N</span><span>T</span><span>+</span></div><p><b>One space. Many ways to belong.</b><br />Built for everything you're becoming.</p></motion.div>
       </motion.div>
       <motion.div className="hero-art" initial={{ opacity: 0, scale: .94, x: 20 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: .9, delay: .2 }}><HeroVisual /></motion.div>
@@ -139,6 +139,6 @@ export default function HomePage() {
 
     <section className="closing-strip"><div className="container closing-inner"><span>ONE ACCOUNT. MANY POSSIBILITIES.</span><p>From your first hello to your next big idea.</p><a href="#join">Let's make it happen <ArrowUpRight size={17} /></a></div></section>
     <JoinSection />
-    <footer className="site-footer"><div className="container footer-main"><div><Brand light /><p>Say hello to more of what life has to offer.</p></div><div className="footer-links"><div><b>EXPLORE</b><a href="#explore">The experience</a><a href="#how">How it works</a><a href="#why">Why Semaje</a></div><div><b>GET IN TOUCH</b><a href="mailto:hello@semaje.com">Say hello</a><a href="#join">Early access</a></div></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} SEMAJE. MADE FOR WHAT'S NEXT.</span><span>CONNECT. GROW. MAKE IT HAPPEN. <span className="footer-star">✳</span></span></div></footer>
+    <footer className="site-footer"><div className="container footer-main"><div><Brand light /><p>Say hello to more of what life has to offer.</p></div><div className="footer-links"><div><b>EXPLORE</b><a href="#explore">The experience</a><a href="#how">How it works</a><a href="#why">Why Semaje</a></div><div><b>GET IN TOUCH</b><a href="mailto:hello@semaje.com">Say hello</a><a href="/signup">Create an account</a></div></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} SEMAJE. MADE FOR WHAT'S NEXT.</span><span>CONNECT. GROW. MAKE IT HAPPEN. <span className="footer-star">✳</span></span></div></footer>
   </main>;
 }

@@ -52,14 +52,15 @@ export default function PingsExperience({ initialPings, currentUserId, currentAu
   useEffect(() => {
     if (!selectedPingId || !pings.length || !viewerRef.current) return;
     const frame = requestAnimationFrame(() => {
-      const target = viewerRef.current?.querySelector(`[data-ping-id="${CSS.escape(selectedPingId)}"]`);
+      const target = Array.from(viewerRef.current?.querySelectorAll("[data-ping-id]") || [])
+        .find(node => node.dataset.pingId === selectedPingId);
       if (target && viewerRef.current) {
         setActiveId(selectedPingId);
         viewerRef.current.scrollTo({ top: target.offsetTop, behavior: "auto" });
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [selectedPingId, pings]);
+  }, [selectedPingId]);
 
   useEffect(() => {
     const root = viewerRef.current;

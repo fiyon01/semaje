@@ -73,7 +73,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
                 <span className="sh-ping-sticker sticker-a">15–60 SEC</span><span className="sh-ping-sticker sticker-b">YOUR MOMENT</span>
                 <span className="sh-ping-star">✳</span>
               </div>
-              <div className="sh-ping-copy"><span className="sh-ping-kicker"><span/> SHORT VIDEO. REAL PEOPLE.</span><h3>Little moments.<br/><em>Big energy.</em></h3><p>Pings will bring quick ideas, mini lessons, behind-the-scenes moments and stories from people across SEMAJE.</p><div className="sh-ping-tags"><span>Show something</span><span>Teach a little</span><span>Make us smile</span></div><Link href="/app/pings" className="sh-ping-open">Enter Pings <ArrowUpRight size={15}/></Link></div>
+              <div className="sh-ping-copy"><span className="sh-ping-kicker"><span/> SHORT VIDEO. REAL PEOPLE.</span><h3>Little moments.<br/><em>Big energy.</em></h3><p>Pings bring quick ideas, mini lessons, behind-the-scenes moments and stories from people across SEMAJE.</p><div className="sh-ping-tags"><span>Show something</span><span>Teach a little</span><span>Make us smile</span></div><Link href="/app/pings" className="sh-ping-open">Enter Pings <ArrowUpRight size={15}/></Link></div>
               <div className="sh-ping-number">01 <i/> THE NEXT WAVE</div>
             </div>
           </section>

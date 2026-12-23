@@ -1,7 +1,7 @@
 "use client";
 import {useMemo,useState} from "react";
 import Link from "next/link";
-import {House,Compass,Users,UserRound,Settings,Clapperboard,Search,Check,UserMinus,ArrowUpRight} from "lucide-react";
+import {House,Compass,Users,UserRound,Settings,Clapperboard,Search,UserMinus,ArrowUpRight} from "lucide-react";
 import {createClient} from "@/lib/supabase/client";
 
 function initials(person){return (person.full_name||person.username||"S").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}

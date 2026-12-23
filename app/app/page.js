@@ -1,31 +1,102 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import SignOutButton from "@/components/SignOutButton";
-export const metadata = { title: "Your space | SEMAJE" };
+import HomeExperience from "@/components/HomeExperience";
+
+export const metadata = {
+  title: "Home | SEMAJE",
+  description: "Your space to share ideas, learn in public and find your people.",
+};
+
 export default async function AppHomePage() {
- const supabase=await createClient();
- const {data:{user},error}=await supabase.auth.getUser();
- if(error||!user) redirect("/login");
- const [{data:profile},{data:growth}]=await Promise.all([
-  supabase.from("profiles").select("full_name,username,avatar_url").eq("id",user.id).maybeSingle(),
-  supabase.from("profile_private").select("interests,goals,skills,aspirations,onboarding_completed").eq("user_id",user.id).maybeSingle()
- ]);
- if(!growth||!growth.onboarding_completed) redirect("/app/onboarding");
- const name=profile?.full_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"there";
- const firstName=name.trim().split(" ")[0], interests=growth.interests||[], skills=growth.skills||[];
- return <main className="app-home">
-  <header className="app-home-header"><Link href="/" className="brand"><span className="brand-mark">s<span>.</span></span><span>semaje</span></Link><nav className="app-header-actions"><Link className="app-profile-link" href="/app/discover">Discover ↗</Link><Link className="app-profile-link" href="/app/connect">Connect ↗</Link><Link className="app-profile-link" href="/app/profile">Your profile ↗</Link><SignOutButton /></nav></header>
-  <section className="home-welcome"><div className="home-welcome-copy"><span className="eyebrow"><span className="eyebrow-dot"/> YOUR SEMAJE SPACE</span><h1>Good to have<br/><em>you here, {firstName}.</em></h1><p>There is room here for every side of you — the things you love, the things you are learning, and the people you have yet to meet.</p><Link href="/app/profile" className="home-primary-action">Shape your profile <span>↗</span></Link></div>
-   <div className="home-identity-art" aria-hidden="true"><div className="home-art-ring"/><div className="home-art-ring ring-two"/><div className="home-art-core">{profile?.avatar_url?<img src={profile.avatar_url} alt=""/>:name.slice(0,1).toUpperCase()}</div><i>✳</i><b>✦</b><small>THIS IS YOUR SPACE</small></div></section>
-  <section className="home-personal"><div className="home-section-heading"><div><span>YOUR WORLD, IN A FEW WORDS</span><h2>What makes you <em>you.</em></h2></div><Link href="/app/profile">Edit your story ↗</Link></div>
-   <div className="home-personal-grid"><article className="home-personal-card"><span>WHAT YOU ARE INTO</span><div className="home-tag-list">{interests.length?interests.slice(0,8).map(x=><i key={x}>{x}</i>):<p>Add interests to shape what you discover here.</p>}</div></article>
-    <article className="home-personal-card"><span>SKILLS AND CURIOSITIES</span><div className="home-tag-list">{skills.length?skills.slice(0,8).map(x=><i key={x}>{x}</i>):<p>Add the things you can do — and want to learn.</p>}</div></article>
-    <article className="home-personal-card home-goal-card"><span>WHAT IS NEXT FOR YOU</span><p>{growth.goals||growth.aspirations||"Every journey starts with a direction. Add a goal whenever you are ready."}</p></article></div></section>
-  <section className="home-next"><div className="home-section-heading"><div><span>SMALL STEPS. OPEN POSSIBILITIES.</span><h2>Your next <em>chapter.</em></h2></div></div><div className="home-start-grid">
-   <article className="home-start-card lavender"><span>01</span><h3>Shape your identity</h3><p>Keep your profile current as your interests and ambitions evolve.</p><Link href="/app/profile">Open your profile ↗</Link></article>
-   <article className="home-start-card lime"><span>02</span><h3>Bring your curiosity</h3><p>Your interests will help shape the conversations, learning and communities you discover.</p><Link href="/app/profile">Explore your interests ↗</Link></article>
-   <article className="home-start-card peach"><span>03</span><h3>Make your next move</h3><p>Turn a goal into a small, practical next step. Your journey can grow one decision at a time.</p><Link href="/app/profile">Set a direction ↗</Link></article>
-  </div></section><footer className="home-footer"><Link href="/" className="brand">semaje</Link><span>MAKE ROOM FOR WHAT IS NEXT.</span></footer>
- </main>;
+  const supabase = await createClient();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) redirect("/login");
+
+  const [{ data: profile }, { data: growth }] = await Promise.all([
+    supabase.from("profiles").select("id,full_name,username,avatar_url").eq("id", user.id).maybeSingle(),
+    supabase.from("profile_private").select("interests,onboarding_completed").eq("user_id", user.id).maybeSingle(),
+  ]);
+  if (!growth || !growth.onboarding_completed) redirect("/app/onboarding");
+
+  const { data: rows, error: feedError } = await supabase
+    .from("semaje_posts")
+    .select("id,author_id,kind,body,media_url,media_alt,created_at")
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  let initialPosts = [];
+  if (!feedError && rows?.length) {
+    const postIds = rows.map(row => row.id);
+    const authorIds = [...new Set(rows.map(row => row.author_id))];
+    const [{ data: people }, { data: resonances }, { data: keeps }, { data: replies }] = await Promise.all([
+      supabase.from("profiles").select("id,full_name,username,avatar_url").in("id", authorIds),
+      supabase.from("semaje_resonances").select("post_id,user_id").in("post_id", postIds),
+      supabase.from("semaje_keeps").select("post_id").eq("user_id", user.id).in("post_id", postIds),
+      supabase.from("semaje_replies").select("post_id").in("post_id", postIds),
+    ]);
+    const peopleById = Object.fromEntries((people || []).map(person => [person.id, person]));
+    initialPosts = rows.map(row => ({
+      ...row,
+      author: peopleById[row.author_id] || {},
+      resonance_count: (resonances || []).filter(item => item.post_id === row.id).length,
+      resonated: (resonances || []).some(item => item.post_id === row.id && item.user_id === user.id),
+      kept: (keeps || []).some(item => item.post_id === row.id),
+      reply_count: (replies || []).filter(item => item.post_id === row.id).length,
+    }));
+  }
+
+  const { data: pingRows, error: pingsError } = await supabase
+    .from("semaje_pings")
+    .select("id,author_id,caption,video_url,created_at")
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  let initialPings = [];
+  if (!pingsError && pingRows?.length) {
+    const pingAuthorIds = [...new Set(pingRows.map(row => row.author_id))];
+    const { data: pingPeople } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,avatar_url")
+      .in("id", pingAuthorIds);
+    const pingPeopleById = Object.fromEntries((pingPeople || []).map(person => [person.id, person]));
+    initialPings = pingRows.map(row => ({
+      ...row,
+      author: pingPeopleById[row.author_id] || {},
+    }));
+  }
+
+  const { data: cardRows, error: cardsError } = await supabase
+    .from("semaje_sema_cards")
+    .select("id,author_id,body,theme,font_style,motion,created_at")
+    .order("created_at", { ascending: false })
+    .limit(8);
+
+  let initialSemaCards = [];
+  if (!cardsError && cardRows?.length) {
+    const cardAuthorIds = [...new Set(cardRows.map(row => row.author_id))];
+    const { data: cardPeople } = await supabase
+      .from("profiles")
+      .select("id,full_name,username,avatar_url")
+      .in("id", cardAuthorIds);
+    const cardPeopleById = Object.fromEntries((cardPeople || []).map(person => [person.id, person]));
+    initialSemaCards = cardRows.map(row => ({ ...row, author: cardPeopleById[row.author_id] || {} }));
+  }
+
+  const fullName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "there";
+  const firstName = fullName.trim().split(/\s+/)[0] || "there";
+
+  return (
+    <HomeExperience
+      profile={profile || {}}
+      firstName={firstName}
+      interests={growth.interests || []}
+      initialPosts={initialPosts}
+      feedUnavailable={Boolean(feedError)}
+      initialPings={initialPings}
+      pingsUnavailable={Boolean(pingsError)}
+      initialSemaCards={initialSemaCards}
+      cardsUnavailable={Boolean(cardsError)}
+      currentUserId={user.id}
+    />
+  );
 }

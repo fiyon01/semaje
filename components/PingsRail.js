@@ -55,6 +55,10 @@ function SemaCardTile({ card }) {
 
 export default function PingsRail({ initialPings = [], initialSemaCards = [], unavailable = false, cardsUnavailable = false, currentAuthor }) {
   const authorName = currentAuthor?.full_name || "You";
+  const items = [
+    ...initialPings.map(ping => ({ ...ping, contentType: "ping" })),
+    ...initialSemaCards.map(card => ({ ...card, contentType: "card" })),
+  ].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   return (
     <section className="sh-pings" aria-labelledby="sh-pings-heading">
       <div className="sh-pings-heading">
@@ -71,8 +75,9 @@ export default function PingsRail({ initialPings = [], initialSemaCards = [], un
         <Link href="/app/pings?create=card" className="sh-sema-create-card" aria-label="Create a Sema Card">
           <span className="sh-sema-create-icon"><Type size={22}/></span><span className="sh-sema-create-copy"><b>Put it into words.</b><span>Turn a thought into a beautiful Sema Card.</span></span><span className="sh-sema-create-cta">Create a Sema Card <ArrowRight size={13}/></span>
         </Link>
-        {!unavailable && initialPings.map((ping,index)=><PingCard key={ping.id} ping={ping} index={index}/>)}
-        {!cardsUnavailable && initialSemaCards.map(card=><SemaCardTile key={card.id} card={card}/>)}
+        {items.map((item,index) => item.contentType === "ping"
+          ? <PingCard key={item.id} ping={item} index={index}/>
+          : <SemaCardTile key={item.id} card={item}/>)} 
         {unavailable && cardsUnavailable && <div className="sh-ping-rail-state"><Clapperboard size={20}/><b>Creator moments are being set up</b><span>Videos and Sema Cards will appear here.</span></div>}
         {!unavailable && !cardsUnavailable && !initialPings.length && !initialSemaCards.length && <div className="sh-ping-rail-state"><Clapperboard size={20}/><b>The stream is waiting</b><span>Be among the first to share a moment or a thought.</span></div>}
       </div>

@@ -133,7 +133,7 @@ export default function PingsExperience({ initialPings, initialSemaCards = [], c
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [selectedPingId]);
+  }, [selectedPingId, pings.length]);
 
 
   useEffect(() => {

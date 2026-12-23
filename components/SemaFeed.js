@@ -161,7 +161,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
       const info=kindInfo[post.kind]||kindInfo.thought;
       const Icon=info.icon;
       return <Fragment key={post.id}><article className={"sf-post sf-post-"+post.kind}>
-        <div className="sf-post-top"><Link href={post.author?.username?"/app/members/"+encodeURIComponent(post.author.username):"/app/connect"} className="sf-post-person"><Avatar author={post.author}/></Link><div className="sf-author"><Link href={post.author?.username?"/app/members/"+encodeURIComponent(post.author.username):"/app/connect"}>{post.author?.full_name||"SEMAJE member"}</Link><span>{post.author?.username?"@"+post.author.username+" · ":""}{timeLabel(post.created_at)}</span></div><span className={"sf-kind "+info.color}><Icon size={12}/>{info.label}</span></div>
+        <div className="sf-post-top"><Link href={"/app/members/"+encodeURIComponent(post.author?.username||post.author?.id||"")} className="sf-post-person"><Avatar author={post.author}/></Link><div className="sf-author"><Link href={"/app/members/"+encodeURIComponent(post.author?.username||post.author?.id||"")}>{post.author?.full_name||"SEMAJE member"}</Link><span>{post.author?.username?"@"+post.author.username+" · ":""}{timeLabel(post.created_at)}</span></div><span className={"sf-kind "+info.color}><Icon size={12}/>{info.label}</span></div>
         <p className="sf-post-body">{post.body}</p>
         {post.media_url&&<img className="sf-post-image" src={post.media_url} alt={post.media_alt||"Photo shared on SEMAJE"}/>}
         <div className="sf-post-actions">

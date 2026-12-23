@@ -2,10 +2,13 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import MemberProfileExperience from "@/components/MemberProfileExperience";
 
+function isUuid(value){return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);}
+
 export async function generateMetadata({params}) {
   const {username}=await params;
   const supabase=await createClient();
-  const {data}=await supabase.from("profiles").select("full_name,headline").eq("username",username).maybeSingle();
+  const query=supabase.from("profiles").select("full_name,headline");
+  const {data}=await (isUuid(username)?query.eq("id",username):query.eq("username",username)).maybeSingle();
   return {title:data?((data.full_name||username)+" | SEMAJE"):"Member | SEMAJE",description:data?.headline||"Meet a member of the SEMAJE community."};
 }
 
@@ -14,7 +17,8 @@ export default async function MemberProfilePage({params}) {
   const supabase=await createClient();
   const {data:{user},error}=await supabase.auth.getUser();
   if(error||!user) redirect("/login");
-  const {data:person}=await supabase.from("profiles").select("id,full_name,username,headline,bio,location,languages,avatar_url,avatar_preset,created_at").eq("username",username).maybeSingle();
+  const profileQuery=supabase.from("profiles").select("id,full_name,username,headline,bio,location,languages,avatar_url,avatar_preset,created_at");
+  const {data:person}=await (isUuid(username)?profileQuery.eq("id",username):profileQuery.eq("username",username)).maybeSingle();
   if(!person) notFound();
 
   const [{data:posts},{data:pings},{data:cards}]=await Promise.all([

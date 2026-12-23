@@ -7,7 +7,6 @@ import SemaFeed from "@/components/SemaFeed";
 import PingsRail from "@/components/PingsRail";
 
 const soonItems = [
-  { label: "Connect", icon: Users },
   { label: "Learning", icon: GraduationCap },
   { label: "Live", icon: Radio },
   { label: "Marketplace", icon: Store },
@@ -25,6 +24,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
         <nav className="sh-nav" aria-label="Main navigation">
           <Link href="/app" className="is-current"><House size={18} strokeWidth={2.2}/> <span>Home</span><i/></Link>
           <Link href="/app/discover"><Compass size={18}/> <span>Discover</span></Link>
+          <Link href="/app/connect"><Users size={18}/> <span>Connect</span></Link>
           <Link href="/app/pings"><Clapperboard size={18}/> <span>Pings</span></Link>
           <Link href="/app/profile"><UserRound size={18}/> <span>Your profile</span></Link>
         </nav>
@@ -90,6 +90,7 @@ export default function HomeExperience({ profile, firstName, interests, initialP
       <nav className="sh-mobile-nav" aria-label="Mobile navigation">
         <Link href="/app" className="active"><House size={19}/><span>Home</span></Link>
         <Link href="/app/discover"><Compass size={19}/><span>Discover</span></Link>
+        <Link href="/app/connect"><Users size={19}/><span>Connect</span></Link>
         <Link href="/app/pings"><Clapperboard size={19}/><span>Pings</span></Link>
         <Link href="/app/profile"><UserRound size={19}/><span>Profile</span></Link>
       </nav>

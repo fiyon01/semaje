@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { MessageCircle, Sparkles, Bookmark, ImagePlus, X, Send, Sparkles, CircleHelp, Lightbulb, TrendingUp, LoaderCircle, ArrowUpRight } from "lucide-react";
+import { MessageCircle, Sparkles, Bookmark, ImagePlus, X, Send, CircleHelp, Lightbulb, TrendingUp, LoaderCircle, ArrowUpRight } from "lucide-react";
 
 const FORMATS = [
   { id: "thought", label: "A thought", hint: "Something on your mind", icon: Sparkles, color: "violet" },

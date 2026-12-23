@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Compass, Search, UserPlus, Users, X } from "lucide-react";
+import { ArrowUpRight, Check, Search, UserPlus, Users, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 function initials(person) {

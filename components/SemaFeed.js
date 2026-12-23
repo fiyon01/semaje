@@ -30,7 +30,7 @@ function Avatar({author}) {
   return <span className="sf-avatar">{author?.avatar_url ? <img src={author.avatar_url} alt=""/> : name.slice(0,1).toUpperCase()}</span>;
 }
 
-export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true }) {
+export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, feedUnavailable, suggestedPeople = [], connectionAvailable = true, createOpen = false, onCreateClose = () => {} }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const [posts,setPosts] = useState(initialPosts || []);
@@ -142,7 +142,7 @@ export default function SemaFeed({ initialPosts, currentUserId, currentAuthor, f
 
   return <section className="sh-feed-area sf-area">
     <div className="sh-feed-heading"><div><span className="sh-overline">THE SEMAS PEOPLE ARE SHARING</span><h2>The Sema stream<span>.</span></h2><p>Share a thought. Ask the room. Pass something useful on.</p></div><span className="sf-live-mark">SHARE · RESPOND · KEEP</span></div>
-    <form className="sf-composer" onSubmit={publish}>
+    {createOpen ? <div className="sf-create-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !publishing) onCreateClose(); }}><section className="sf-create-modal" role="dialog" aria-modal="true" aria-labelledby="sf-create-title"><header><div><span>YOUR VOICE BELONGS HERE</span><h2 id="sf-create-title">Story yako.</h2><p>Share a thought, ask a question, teach something or celebrate a small win.</p></div><button type="button" onClick={onCreateClose} disabled={publishing} aria-label="Close composer"><X size={19}/></button></header><form className="sf-composer" onSubmit={publish}>
       <div className="sf-composer-top"><Avatar author={currentAuthor}/><div><b>What’s on your mind?</b><span>Make it a sema. Give the room something to respond to.</span></div><span className="sf-composer-mark">S<span>.</span></span></div>
       <div className="sf-format-grid">
         {FORMATS.map(({id,label,hint,icon:Icon,color})=><button key={id} type="button" className={"sf-format "+(kind===id?"selected":"")} onClick={()=>setKind(id)}><span className={"sf-format-icon "+color}><Icon size={15}/></span><span><b>{label}</b><small>{hint}</small></span></button>)}

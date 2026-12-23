@@ -21,10 +21,9 @@ function PersonCard({ person, following, busy, onToggle }) {
   </article>;
 }
 
-export default function ConnectExperience({ userId, initialPeople=[], initialFollowingIds=[], initialFollowingPeople=[], connectionAvailable=true }) {
+export default function ConnectExperience({ userId, initialPeople=[], initialFollowingIds=[], connectionAvailable=true }) {
   const [supabase]=useState(()=>createClient());
   const [people,setPeople]=useState(initialPeople);
-  const [followingPeople,setFollowingPeople]=useState(initialFollowingPeople);
   const [followingIds,setFollowingIds]=useState(initialFollowingIds);
   const [query,setQuery]=useState("");
   const [loadingSearch,setLoadingSearch]=useState(false);
@@ -70,8 +69,8 @@ export default function ConnectExperience({ userId, initialPeople=[], initialFol
       ? await supabase.from("semaje_follows").delete().eq("follower_id",userId).eq("following_id",person.id)
       : await supabase.from("semaje_follows").insert({follower_id:userId,following_id:person.id});
     if(result.error)setNotice("That didn't go through. Please try again.");
-    else if(following){setFollowingIds(current=>current.filter(id=>id!==person.id));setFollowingPeople(current=>current.filter(item=>item.id!==person.id));setNotice("Removed from your circle.");}
-    else{setFollowingIds(current=>[...current,person.id]);setFollowingPeople(current=>[person,...current.filter(item=>item.id!==person.id)]);setNotice("Added to your circle.");}
+    else if(following){setFollowingIds(current=>current.filter(id=>id!==person.id));setNotice("Removed from your circle.");}
+    else{setFollowingIds(current=>[...current,person.id]);setNotice("Added to your circle.");}
     setBusyIds(current=>current.filter(id=>id!==person.id));
   }
 

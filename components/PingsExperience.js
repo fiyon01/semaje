@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -181,14 +182,14 @@ export default function PingsExperience({ initialPings, currentUserId, currentAu
   }
 
   if (feedUnavailable) {
-    return <main className="pg-page"><header className="pg-topbar"><a href="/app" className="pg-back"><ArrowLeft size={17}/> Home</a><b>pings<span>.</span></b></header><section className="pg-setup"><Clapperboard size={30}/><h1>Pings are almost ready.</h1><p>Run the Pings database migration in your Supabase project to turn on video publishing.</p></section></main>;
+    return <main className="pg-page"><header className="pg-topbar"><Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</Link><b>pings<span>.</span></b></header><section className="pg-setup"><Clapperboard size={30}/><h1>Pings are almost ready.</h1><p>Run the Pings database migration in your Supabase project to turn on video publishing.</p></section></main>;
   }
 
   return (
     <main className="pg-page">
       <header className="pg-topbar">
-        <a href="/app" className="pg-back"><ArrowLeft size={17}/> Home</a>
-        <a href="/app/pings" className="pg-wordmark">pings<span>.</span></a>
+        <Link href="/app" className="pg-back"><ArrowLeft size={17}/> Home</a>
+        <Link href="/app/pings" className="pg-wordmark">pings<span>.</span></Link>
         <button type="button" className="pg-create" onClick={() => setShowComposer(true)}><Plus size={17}/> Create a Ping</button>
       </header>
 

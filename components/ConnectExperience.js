@@ -66,23 +66,41 @@ export default function ConnectExperience({ userId, initialPeople = [], initialF
       return;
     }
 
+    let active = true;
     const timer = setTimeout(async () => {
       setLoadingSearch(true);
       setSearchError("");
-      const safeTerm = term.replace(/[,%()]/g, " ").trim();
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id,full_name,username,headline,bio,avatar_url,location")
-        .neq("id", userId)
-        .or(`full_name.ilike.%${safeTerm}%,username.ilike.%${safeTerm}%`)
-        .order("created_at", { ascending: false })
-        .limit(36);
-      if (error) setSearchError("We couldn't complete that search. Please try again.");
-      else setPeople(data || []);
+      const pattern = `%${term}%`;
+      const [nameResult, usernameResult] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("id,full_name,username,headline,bio,avatar_url,location")
+          .neq("id", userId)
+          .ilike("full_name", pattern)
+          .order("created_at", { ascending: false })
+          .limit(36),
+        supabase
+          .from("profiles")
+          .select("id,full_name,username,headline,bio,avatar_url,location")
+          .neq("id", userId)
+          .ilike("username", pattern)
+          .order("created_at", { ascending: false })
+          .limit(36),
+      ]);
+      if (!active) return;
+      if (nameResult.error || usernameResult.error) {
+        setSearchError("We couldn't complete that search. Please try again.");
+      } else {
+        const combined = [...(nameResult.data || []), ...(usernameResult.data || [])];
+        setPeople([...new Map(combined.map(person => [person.id, person])).values()]);
+      }
       setLoadingSearch(false);
     }, 280);
 
-    return () => clearTimeout(timer);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [query, initialPeople, supabase, userId]);
 
   const visiblePeople = useMemo(() => {

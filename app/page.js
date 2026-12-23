@@ -115,6 +115,15 @@ const moduleGuides = [
 ];
 
 function ModuleWalkthrough() {
+  const [activeSteps, setActiveSteps] = useState({ connect: 0, rooms: 0, courses: 0, meetings: 0, marketplace: 0 });
+  const chooseStep = (id, step) => setActiveSteps((current) => ({ ...current, [id]: step }));
+  const stepPrompts = {
+    connect: ["Your interests shape the people and communities you discover.", "Explore topic-led spaces and conversations that match your interests.", "Join a community and take part in the conversation."],
+    rooms: ["Find a live discussion, class or workshop to join.", "Choose how you want to participate: audio, video or chat.", "Use room tools to contribute, ask questions and collaborate."],
+    courses: ["Set a clear learning outcome for your course.", "Organise lessons and resources into a useful learning path.", "Choose free or paid access before publishing your course."],
+    meetings: ["Start an instant meeting or choose a time to meet.", "Share a room link with the people you want to invite.", "Use meeting tools to talk, present and exchange ideas."],
+    marketplace: ["Browse stores and discover products from different sellers.", "Review product details before deciding what to buy.", "A future checkout can connect payment, order updates and delivery tracking."]
+  };
   return <section className="module-section section-pad" id="modules">
     <div className="container">
       <SectionIntro kicker="SEE HOW EACH PART WORKS" title={<>Not just features.<br /><em>Here's how you use them.</em></>} text="Every part of Semaje has a simple journey. Start with what you came for, then move naturally into everything else." />
@@ -125,7 +134,7 @@ function ModuleWalkthrough() {
             <div className="module-copy">
               <div className="module-kicker"><span>{item.number}</span><i />{item.label}</div>
               <h3>{item.title}</h3><p>{item.intro}</p>
-              <ol className="module-steps">{item.steps.map((step, i) => <li key={step}><span>{i + 1}</span>{step}</li>)}</ol>
+              <ol className="module-steps">{item.steps.map((step, i) => <li key={step}><button type="button" className={activeSteps[item.id] === i ? "module-step-button is-active" : "module-step-button"} aria-pressed={activeSteps[item.id] === i} onClick={() => chooseStep(item.id, i)}><span>{i + 1}</span>{step}<ArrowUpRight size={13} /></button></li>)}</ol>
               <a className="module-link" href="/signup">Explore this on Semaje <ArrowUpRight size={16}/></a>
             </div>
             <div className="module-visual" aria-label={`${item.label} product preview`}>
@@ -166,6 +175,7 @@ function ModuleWalkthrough() {
                 </div>
                 <div className="checkout-flow"><div className="checkout-node"><span>01</span><b>Discover</b><small>Find a store</small></div><i>→</i><div className="checkout-node"><span>02</span><b>Choose</b><small>Pick a product</small></div><i>→</i><div className="checkout-node"><span>03</span><b>Pay</b><small>Checkout</small></div><i>→</i><div className="checkout-node"><span>04</span><b>Receive</b><small>Track delivery</small></div></div>
               </div>}
+              <div className="demo-feedback" aria-live="polite"><span>STEP {activeSteps[item.id] + 1} OF 3</span><p>{stepPrompts[item.id][activeSteps[item.id]]}</p></div>
             </div>
           </motion.article>;
         })}

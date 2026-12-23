@@ -144,3 +144,13 @@
 .demo-feedback>span{flex:0 0 auto;font-size:7px;font-weight:900;letter-spacing:1px;color:var(--purple)}
 .demo-feedback p{margin:0;font-size:8px;line-height:1.55;color:#686577}
 @media(max-width:760px){.module-step-button{font-size:10px}.demo-feedback{padding:9px 10px}.demo-feedback p{font-size:8px}}
+
+.auth-notice{padding:12px 14px;border-radius:9px;background:#eff6d9;color:#43551a;font-size:12px;line-height:1.6}.auth-error{background:#fff0ed;color:#a33c2c}
+.auth-submit:disabled,.app-signout:disabled{opacity:.65;cursor:wait}
+.app-home{min-height:100vh;background:var(--paper)}.app-home-header{height:82px;padding:0 max(32px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#ffffffb8}
+.app-signout{border:1px solid #dedbe6;background:white;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:700;cursor:pointer}.app-signout:hover{border-color:var(--purple);color:var(--purple)}
+.app-home-content{width:min(850px,calc(100% - 40px));margin:0 auto;padding:100px 0}.app-home-content h1{font:800 clamp(42px,6vw,66px)/1.08 Manrope,sans-serif;letter-spacing:-3px;margin:0 0 18px}.app-home-content h1 em{font-family:Georgia,serif;font-weight:400;color:var(--purple)}.app-home-content>p{color:var(--muted);font-size:14px;line-height:1.8}
+.app-account-card{display:flex;align-items:center;gap:16px;padding:20px;margin-top:38px;border:1px solid var(--line);border-radius:14px;background:white}.app-account-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--lav);color:var(--purple);font:800 20px Manrope,sans-serif}
+.app-account-card strong,.app-account-card span,.app-account-card small{display:block}.app-account-card strong{font-size:14px}.app-account-card div:nth-child(2) span{margin-top:4px;color:var(--muted);font-size:11px}.app-account-card small{margin-top:5px;color:#928fa0;font-size:10px}.app-account-status{margin-left:auto;color:#66832b;font-size:8px;font-weight:900;letter-spacing:1px}
+.app-next-card{margin-top:18px;padding:24px;border-radius:14px;background:#eee9ff}.app-next-card>span{font-size:8px;letter-spacing:1.4px;font-weight:900;color:var(--purple)}.app-next-card h2{font:800 22px Manrope,sans-serif;margin:12px 0 8px}.app-next-card p{font-size:12px;line-height:1.7;color:#716d81;margin:0}
+@media(max-width:600px){.app-home-header{padding:0 20px}.app-home-content{padding:65px 0}.app-account-card{align-items:flex-start;flex-wrap:wrap}.app-account-status{width:100%;margin-left:64px}}

@@ -110,5 +110,6 @@ export default function ConnectExperience({ userId, initialPeople=[], initialFol
       </div>
       <footer className="connect-modal-footer"><span>Connections grow one conversation at a time.</span><button type="button" onClick={()=>setPeopleModalOpen(false)}>Done</button></footer>
     </section></div>:null}
+    <nav className="sh-home-mobile-nav" aria-label="Mobile navigation"><Link href="/app"><House size={18}/><span>Home</span></Link><Link href="/app/discover"><Compass size={18}/><span>Discover</span></Link><Link href="/app/connect"><Users size={18}/><span>Connect</span></Link><Link href="/app/circle"><UserRound size={18}/><span>Circle</span></Link><Link href="/app/settings"><Settings size={18}/><span>Settings</span></Link></nav>
   </main>;
 }

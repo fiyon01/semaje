@@ -16,7 +16,7 @@ const navigation = [
 ];
 
 export default function HomeExperience({
-  profile, firstName, interests = [], initialPosts, feedUnavailable,
+  profile, firstName, initialPosts, feedUnavailable,
   initialPings, pingsUnavailable, initialSemaCards, cardsUnavailable,
   currentUserId, suggestedPeople = [], connectionAvailable = true,
 }) {
